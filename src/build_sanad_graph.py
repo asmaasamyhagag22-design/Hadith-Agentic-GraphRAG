@@ -29,13 +29,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import openpyxl
 
-from config import MUSLIM_JSON_PATH, PROCESSED_DIR
+from config import GRAPH_DB_PATH, MUSLIM_JSON_PATH, PROCESSED_DIR
 from profile_mis import CONTENT, EDGES, NODES
 
 SCHEMA_VERSION = "sanad_chain_v1+local_link_v1"
 BUILDER_VERSION = "build_sanad_graph_v2"
 
-GRAPH_DB_PATH = PROCESSED_DIR / "sanad_graph.sqlite"
 MANIFEST_PATH = PROCESSED_DIR / "sanad_graph_manifest.json"
 
 FROZEN_LINKAGE_PATH = PROCESSED_DIR / "mis_linkage_accepted_v1.jsonl"

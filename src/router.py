@@ -24,8 +24,6 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Literal
 
-import numpy as np
-
 RouteIntent = Literal["chain", "text"]
 
 ROUTER_WEIGHTS_PATH = Path(__file__).resolve().parent / "router_weights.npz"
@@ -144,6 +142,8 @@ def load_router_weights(weights_path: Path = ROUTER_WEIGHTS_PATH) -> dict[str, A
     """Load pre-trained L2 logistic regression parameters if present on disk."""
     if not weights_path.exists():
         return None
+    import numpy as np
+
     data = np.load(weights_path, allow_pickle=True)
     meta_raw = data["metadata"][0] if "metadata" in data else "{}"
     meta = json.loads(str(meta_raw)) if meta_raw else {}
@@ -161,6 +161,8 @@ def predict_chain_probability(
     model: dict[str, Any] | None = None,
 ) -> float:
     """Compute sigmoid probability of ``chain`` intent from a 3072-d query vector."""
+    import numpy as np
+
     loaded = model if model is not None else load_router_weights()
     if loaded is None:
         raise RuntimeError("Router v3 weights artifact not found")

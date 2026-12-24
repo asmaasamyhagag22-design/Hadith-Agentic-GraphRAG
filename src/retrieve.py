@@ -327,6 +327,7 @@ class UpgradedRetriever:
         self.default_k = 5
         self.last_used_fallback = False
         self._dense_rank_cache = {}
+        self.cache_only = False
 
     @classmethod
     def from_files(
@@ -438,12 +439,16 @@ class UpgradedRetriever:
         """Return cached or freshly embedded 3072d query vector, or None on API failure."""
         if question in self.query_vec_cache:
             return self.query_vec_cache[question]
+        if self.cache_only:
+            return None
         try:
             return self._embed_raw_query_vector(question)
         except Exception:
             return None
 
     def _blended_query_vector(self, question):
+        if self.cache_only and question not in self.hyde_vec_cache:
+            return self.query_vec_cache[question]
         if question not in self.query_vec_cache or (
             self.hyde_alpha < 1.0 and question not in self.hyde_vec_cache
         ):
@@ -519,6 +524,9 @@ class UpgradedRetriever:
 
     def search(self, question, k=5):
         cand_k = max(self.candidates, k)
+        if self.cache_only and question not in self.query_vec_cache:
+            self.last_used_fallback = True
+            return self._get_fallback_retriever().search(question, k=k)
         cache_key = (question, cand_k)
         if cache_key not in self._dense_rank_cache:
             try:

@@ -1,0 +1,4822 @@
+{
+  "source_sha256": "63a99e46155dc6e9fcffeb69071a8a77d984ebc3fe5ed880075a78e5bd8299e5",
+  "golden_sha256": "a7ec05f48ec0491a216cc334972ec3ad9f6470df18fca233263daf00fd09503a",
+  "development": {
+    "pairs": 224,
+    "known_target_retained": 224,
+    "duplicates_collapsed": 215,
+    "protected_duplicates": 6,
+    "unresolved_duplicates": 3,
+    "observed_requirements": 14,
+    "ablations": 224,
+    "unique_markers_removed": 7
+  },
+  "runs": [
+    {
+      "run": "golden001",
+      "sha256": "516248f7dd00570f39ad7ae2294c674f450c2869e711aaabb4f20b3929ed27f8",
+      "matn": 27,
+      "false_refusals": [],
+      "correct_refusals": 3,
+      "refusal_count": 3,
+      "unchanged_displays": 30,
+      "policies": {
+        "baseline": {
+          "hits": 27,
+          "excerpts": 40,
+          "extra_ids": 10,
+          "characters": 10606
+        },
+        "first_only": {
+          "hits": 26,
+          "excerpts": 27,
+          "extra_ids": 1,
+          "characters": 7419
+        },
+        "exact": {
+          "hits": 27,
+          "excerpts": 40,
+          "extra_ids": 10,
+          "characters": 10606
+        },
+        "guarded": {
+          "hits": 27,
+          "excerpts": 40,
+          "extra_ids": 10,
+          "characters": 10606
+        },
+        "shadow": {
+          "hits": 27,
+          "excerpts": 39,
+          "extra_ids": 10,
+          "characters": 10513
+        }
+      },
+      "lost_rows": {
+        "baseline": [],
+        "first_only": [
+          26
+        ],
+        "exact": [],
+        "guarded": [],
+        "shadow": []
+      },
+      "reason_counts": {
+        "single": 14,
+        "distinct_text": 3,
+        "same_speech_review": 1,
+        "number_difference": 4,
+        "qualifier_difference": 3,
+        "unresolved_constraints": 2
+      },
+      "pairs_reversed": 13,
+      "permutation_failures": [],
+      "lost_marker_rows": [],
+      "policy_us": {
+        "median": 248.678,
+        "p95": 974.424
+      },
+      "passed": true,
+      "cases": [
+        {
+          "row": 1,
+          "question": "ما جزاء من صام رمضان إيماناً واحتساباً؟",
+          "gold": [
+            8950
+          ],
+          "displayed": [
+            "8950_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              212,
+              452
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "8950_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 2,
+          "question": "ما هي أركان الإسلام الخمسة؟",
+          "gold": [
+            7296,
+            7297,
+            7298
+          ],
+          "displayed": [
+            "7298_0",
+            "7299_0"
+          ],
+          "retrieval_ranks": [
+            3,
+            5
+          ],
+          "positions": [
+            [
+              192,
+              438
+            ],
+            [
+              208,
+              432
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "distinct_text"
+          },
+          "proposed_chunks": [
+            "7298_0",
+            "7299_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 3,
+          "question": "ماذا قال النبي عن فضل يوم عرفة؟",
+          "gold": [
+            10443
+          ],
+          "displayed": [
+            "10443_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              248,
+              496
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "10443_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 4,
+          "question": "هل يجوز صيام يوم الشك؟",
+          "gold": [
+            9679
+          ],
+          "displayed": [
+            "9679_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              230,
+              391
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "9679_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 5,
+          "question": "ما الحديث الذي يربط قبول الأعمال بالنية؟",
+          "gold": [
+            12068
+          ],
+          "displayed": [
+            "12068_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              206,
+              535
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "12068_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 6,
+          "question": "كم عدد ركعات صلاة الوتر؟",
+          "gold": [
+            8889,
+            8918,
+            8920,
+            8927,
+            8928,
+            8933
+          ],
+          "displayed": [
+            "8927_0",
+            "8928_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              148,
+              241
+            ],
+            [
+              216,
+              309
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "الوتر",
+              "quantity"
+            ],
+            "matrix": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "keep": [
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "same_speech_review"
+          },
+          "proposed_chunks": [
+            "8928_0"
+          ],
+          "excluded_chunks": [
+            "8927_0"
+          ]
+        },
+        {
+          "row": 7,
+          "question": "ما حكم صيام نبي الله داود؟",
+          "gold": [
+            9890,
+            9895,
+            9900,
+            9901
+          ],
+          "displayed": [
+            "9900_0",
+            "9903_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              237,
+              528
+            ],
+            [
+              292,
+              909
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ],
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "9900_0",
+            "9903_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 8,
+          "question": "هل يوجد أحاديث عن فضل كفالة اليتيم؟",
+          "gold": [
+            14561
+          ],
+          "displayed": [
+            "14561_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              196,
+              382
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "14561_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 9,
+          "question": "ماذا تفعل إذا نسيت وأكلت وأنت صائم؟",
+          "gold": [
+            9830,
+            9877
+          ],
+          "displayed": [
+            "9877_0"
+          ],
+          "retrieval_ranks": [
+            3
+          ],
+          "positions": [
+            [
+              197,
+              359
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "9877_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 10,
+          "question": "لمن تكون النصيحة في الدين؟",
+          "gold": [
+            7380
+          ],
+          "displayed": [
+            "7380_0",
+            "7384_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            5
+          ],
+          "positions": [
+            [
+              382,
+              565
+            ],
+            [
+              190,
+              266
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "distinct_text"
+          },
+          "proposed_chunks": [
+            "7380_0",
+            "7384_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 11,
+          "question": "من هو المسلم الحق كما وصفه النبي؟",
+          "gold": [
+            7346
+          ],
+          "displayed": [
+            "7346_0"
+          ],
+          "retrieval_ranks": [
+            2
+          ],
+          "positions": [
+            [
+              222,
+              344
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7346_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 12,
+          "question": "ما شرط كمال الإيمان في التعامل مع الآخرين؟",
+          "gold": [
+            7354,
+            7355
+          ],
+          "displayed": [
+            "7354_0",
+            "7378_0"
+          ],
+          "retrieval_ranks": [
+            2,
+            4
+          ],
+          "positions": [
+            [
+              183,
+              332
+            ],
+            [
+              152,
+              387
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "qualifier_difference"
+          },
+          "proposed_chunks": [
+            "7354_0",
+            "7378_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 13,
+          "question": "ما حكم الغش في البيع؟",
+          "gold": [
+            7466,
+            7467
+          ],
+          "displayed": [
+            "7467_0"
+          ],
+          "retrieval_ranks": [
+            6
+          ],
+          "positions": [
+            [
+              229,
+              563
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7467_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 14,
+          "question": "ما فضل الطهارة في الإسلام؟",
+          "gold": [
+            7717
+          ],
+          "displayed": [
+            "7717_0",
+            "7729_0"
+          ],
+          "retrieval_ranks": [
+            2,
+            8
+          ],
+          "positions": [
+            [
+              207,
+              609
+            ],
+            [
+              474,
+              881
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "7717_0",
+            "7729_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 15,
+          "question": "كم عدد شعب الإيمان وأين موقع الحياء منها؟",
+          "gold": [
+            7336,
+            7337
+          ],
+          "displayed": [
+            "7336_0",
+            "7337_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            3
+          ],
+          "positions": [
+            [
+              227,
+              357
+            ],
+            [
+              152,
+              399
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "quantity"
+            ],
+            "matrix": [
+              [
+                true
+              ],
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "7336_0",
+            "7337_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 16,
+          "question": "ماذا يفعل من كان يؤمن بالله واليوم الآخر؟",
+          "gold": [
+            7357,
+            7358,
+            7360
+          ],
+          "displayed": [
+            "7358_0",
+            "7360_0"
+          ],
+          "retrieval_ranks": [
+            2,
+            4
+          ],
+          "positions": [
+            [
+              143,
+              429
+            ],
+            [
+              255,
+              547
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "qualifier_difference"
+          },
+          "proposed_chunks": [
+            "7358_0",
+            "7360_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 17,
+          "question": "ما فضل ركعتي الفجر؟",
+          "gold": [
+            8859
+          ],
+          "displayed": [
+            "8859_0"
+          ],
+          "retrieval_ranks": [
+            2
+          ],
+          "positions": [
+            [
+              164,
+              273
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "8859_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 18,
+          "question": "ما علاقة إفشاء السلام بدخول الجنة؟",
+          "gold": [
+            7378,
+            7379
+          ],
+          "displayed": [
+            "7378_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              152,
+              387
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7378_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 19,
+          "question": "ما أجر من دل غيره على عمل خير؟",
+          "gold": [
+            12041
+          ],
+          "displayed": [
+            "12041_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              253,
+              559
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "12041_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 20,
+          "question": "أيهما أفضل: المؤمن القوي أم الضعيف؟",
+          "gold": [
+            13886
+          ],
+          "displayed": [
+            "13886_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              234,
+              630
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "13886_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 21,
+          "question": "إلام يهدي الصدق وإلام يهدي الكذب؟",
+          "gold": [
+            13751,
+            13753
+          ],
+          "displayed": [
+            "13753_0"
+          ],
+          "retrieval_ranks": [
+            2
+          ],
+          "positions": [
+            [
+              253,
+              720
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "13753_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 22,
+          "question": "ما جزاء الظلم يوم القيامة؟",
+          "gold": [
+            13691
+          ],
+          "displayed": [
+            "13691_0",
+            "13692_0"
+          ],
+          "retrieval_ranks": [
+            2,
+            1
+          ],
+          "positions": [
+            [
+              174,
+              442
+            ],
+            [
+              162,
+              262
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "distinct_text"
+          },
+          "proposed_chunks": [
+            "13691_0",
+            "13692_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 23,
+          "question": "ما تعريف الغيبة عند النبي؟",
+          "gold": [
+            13708
+          ],
+          "displayed": [
+            "13708_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              153,
+              491
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "13708_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 24,
+          "question": "هل تصح الصلاة بغير طهارة؟",
+          "gold": [
+            7718
+          ],
+          "displayed": [
+            "7718_0",
+            "7720_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              361,
+              522
+            ],
+            [
+              0,
+              421
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "qualifier_difference"
+          },
+          "proposed_chunks": [
+            "7718_0",
+            "7720_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 25,
+          "question": "في أي ليالي رمضان تُلتمس ليلة القدر؟",
+          "gold": [
+            9926,
+            9930,
+            9933,
+            9935
+          ],
+          "displayed": [
+            "9935_0",
+            "9937_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              201,
+              1307
+            ],
+            [
+              153,
+              330
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "9935_0",
+            "9937_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 26,
+          "question": "ما حكم صيام يوم عاشوراء؟",
+          "gold": [
+            9802,
+            9803,
+            9805,
+            9806,
+            9808,
+            9813,
+            9821
+          ],
+          "displayed": [
+            "9814_0",
+            "9803_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              340,
+              598
+            ],
+            [
+              452,
+              595
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": false,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ],
+              [
+                false
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "unresolved_constraints"
+          },
+          "proposed_chunks": [
+            "9814_0",
+            "9803_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 27,
+          "question": "ما مقدار زكاة الفطر وممّ تُخرج؟",
+          "gold": [
+            9440,
+            9441
+          ],
+          "displayed": [
+            "9440_0",
+            "9445_0"
+          ],
+          "retrieval_ranks": [
+            3,
+            1
+          ],
+          "positions": [
+            [
+              229,
+              442
+            ],
+            [
+              204,
+              359
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "quantity"
+            ],
+            "matrix": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "unresolved_constraints"
+          },
+          "proposed_chunks": [
+            "9440_0",
+            "9445_0"
+          ],
+          "excluded_chunks": []
+        }
+      ]
+    },
+    {
+      "run": "cold6",
+      "sha256": "c4f58be1179c3b57a4ae546cde48152c26ceeaa5479257776a3e83caa9122925",
+      "matn": 27,
+      "false_refusals": [],
+      "correct_refusals": 3,
+      "refusal_count": 3,
+      "unchanged_displays": 30,
+      "policies": {
+        "baseline": {
+          "hits": 27,
+          "excerpts": 39,
+          "extra_ids": 9,
+          "characters": 10737
+        },
+        "first_only": {
+          "hits": 25,
+          "excerpts": 27,
+          "extra_ids": 2,
+          "characters": 7412
+        },
+        "exact": {
+          "hits": 27,
+          "excerpts": 39,
+          "extra_ids": 9,
+          "characters": 10737
+        },
+        "guarded": {
+          "hits": 27,
+          "excerpts": 39,
+          "extra_ids": 9,
+          "characters": 10737
+        },
+        "shadow": {
+          "hits": 27,
+          "excerpts": 38,
+          "extra_ids": 9,
+          "characters": 10644
+        }
+      },
+      "lost_rows": {
+        "baseline": [],
+        "first_only": [
+          2,
+          12
+        ],
+        "exact": [],
+        "guarded": [],
+        "shadow": []
+      },
+      "reason_counts": {
+        "single": 15,
+        "distinct_text": 2,
+        "same_speech_review": 1,
+        "number_difference": 3,
+        "qualifier_difference": 4,
+        "unresolved_constraints": 2
+      },
+      "pairs_reversed": 12,
+      "permutation_failures": [],
+      "lost_marker_rows": [],
+      "policy_us": {
+        "median": 232.313,
+        "p95": 1119.279
+      },
+      "passed": true,
+      "cases": [
+        {
+          "row": 1,
+          "question": "ما جزاء من صام رمضان إيماناً واحتساباً؟",
+          "gold": [
+            8950
+          ],
+          "displayed": [
+            "8950_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              212,
+              452
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "8950_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 2,
+          "question": "ما هي أركان الإسلام الخمسة؟",
+          "gold": [
+            7296,
+            7297,
+            7298
+          ],
+          "displayed": [
+            "7299_0",
+            "7298_0"
+          ],
+          "retrieval_ranks": [
+            3,
+            5
+          ],
+          "positions": [
+            [
+              208,
+              432
+            ],
+            [
+              192,
+              438
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": false,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "distinct_text"
+          },
+          "proposed_chunks": [
+            "7299_0",
+            "7298_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 3,
+          "question": "ماذا قال النبي عن فضل يوم عرفة؟",
+          "gold": [
+            10443
+          ],
+          "displayed": [
+            "10443_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              248,
+              496
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "10443_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 4,
+          "question": "هل يجوز صيام يوم الشك؟",
+          "gold": [
+            9679
+          ],
+          "displayed": [
+            "9679_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              230,
+              391
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "9679_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 5,
+          "question": "ما الحديث الذي يربط قبول الأعمال بالنية؟",
+          "gold": [
+            12068
+          ],
+          "displayed": [
+            "12068_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              206,
+              535
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "12068_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 6,
+          "question": "كم عدد ركعات صلاة الوتر؟",
+          "gold": [
+            8889,
+            8918,
+            8920,
+            8927,
+            8928,
+            8933
+          ],
+          "displayed": [
+            "8927_0",
+            "8928_0"
+          ],
+          "retrieval_ranks": [
+            2,
+            4
+          ],
+          "positions": [
+            [
+              148,
+              241
+            ],
+            [
+              216,
+              309
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "الوتر",
+              "quantity"
+            ],
+            "matrix": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "keep": [
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "same_speech_review"
+          },
+          "proposed_chunks": [
+            "8928_0"
+          ],
+          "excluded_chunks": [
+            "8927_0"
+          ]
+        },
+        {
+          "row": 7,
+          "question": "ما حكم صيام نبي الله داود؟",
+          "gold": [
+            9890,
+            9895,
+            9900,
+            9901
+          ],
+          "displayed": [
+            "9900_0",
+            "9903_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              237,
+              528
+            ],
+            [
+              292,
+              909
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ],
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "9900_0",
+            "9903_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 8,
+          "question": "هل يوجد أحاديث عن فضل كفالة اليتيم؟",
+          "gold": [
+            14561
+          ],
+          "displayed": [
+            "14561_0"
+          ],
+          "retrieval_ranks": [
+            2
+          ],
+          "positions": [
+            [
+              196,
+              382
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "14561_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 9,
+          "question": "ماذا تفعل إذا نسيت وأكلت وأنت صائم؟",
+          "gold": [
+            9830,
+            9877
+          ],
+          "displayed": [
+            "9877_0"
+          ],
+          "retrieval_ranks": [
+            6
+          ],
+          "positions": [
+            [
+              197,
+              359
+            ]
+          ],
+          "model_order": [
+            null,
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "9877_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 10,
+          "question": "لمن تكون النصيحة في الدين؟",
+          "gold": [
+            7380
+          ],
+          "displayed": [
+            "7380_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              382,
+              565
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7380_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 11,
+          "question": "من هو المسلم الحق كما وصفه النبي؟",
+          "gold": [
+            7346
+          ],
+          "displayed": [
+            "7346_0"
+          ],
+          "retrieval_ranks": [
+            9
+          ],
+          "positions": [
+            [
+              222,
+              344
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7346_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 12,
+          "question": "ما شرط كمال الإيمان في التعامل مع الآخرين؟",
+          "gold": [
+            7354,
+            7355
+          ],
+          "displayed": [
+            "7378_0",
+            "7354_0"
+          ],
+          "retrieval_ranks": [
+            3,
+            5
+          ],
+          "positions": [
+            [
+              152,
+              387
+            ],
+            [
+              183,
+              332
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": false,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "qualifier_difference"
+          },
+          "proposed_chunks": [
+            "7378_0",
+            "7354_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 13,
+          "question": "ما حكم الغش في البيع؟",
+          "gold": [
+            7466,
+            7467
+          ],
+          "displayed": [
+            "7467_0"
+          ],
+          "retrieval_ranks": [
+            6
+          ],
+          "positions": [
+            [
+              229,
+              563
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7467_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 14,
+          "question": "ما فضل الطهارة في الإسلام؟",
+          "gold": [
+            7717
+          ],
+          "displayed": [
+            "7717_0",
+            "13443_0"
+          ],
+          "retrieval_ranks": [
+            2,
+            3
+          ],
+          "positions": [
+            [
+              207,
+              609
+            ],
+            [
+              347,
+              845
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "qualifier_difference"
+          },
+          "proposed_chunks": [
+            "7717_0",
+            "13443_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 15,
+          "question": "كم عدد شعب الإيمان وأين موقع الحياء منها؟",
+          "gold": [
+            7336,
+            7337
+          ],
+          "displayed": [
+            "7336_0",
+            "7337_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              227,
+              357
+            ],
+            [
+              152,
+              399
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "quantity"
+            ],
+            "matrix": [
+              [
+                true
+              ],
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "7336_0",
+            "7337_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 16,
+          "question": "ماذا يفعل من كان يؤمن بالله واليوم الآخر؟",
+          "gold": [
+            7357,
+            7358,
+            7360
+          ],
+          "displayed": [
+            "7357_0",
+            "7358_0"
+          ],
+          "retrieval_ranks": [
+            3,
+            4
+          ],
+          "positions": [
+            [
+              177,
+              467
+            ],
+            [
+              143,
+              429
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "qualifier_difference"
+          },
+          "proposed_chunks": [
+            "7357_0",
+            "7358_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 17,
+          "question": "ما فضل ركعتي الفجر؟",
+          "gold": [
+            8859
+          ],
+          "displayed": [
+            "8859_0"
+          ],
+          "retrieval_ranks": [
+            2
+          ],
+          "positions": [
+            [
+              164,
+              273
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "8859_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 18,
+          "question": "ما علاقة إفشاء السلام بدخول الجنة؟",
+          "gold": [
+            7378,
+            7379
+          ],
+          "displayed": [
+            "7378_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              152,
+              387
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7378_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 19,
+          "question": "ما أجر من دل غيره على عمل خير؟",
+          "gold": [
+            12041
+          ],
+          "displayed": [
+            "12041_0"
+          ],
+          "retrieval_ranks": [
+            3
+          ],
+          "positions": [
+            [
+              253,
+              559
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "12041_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 20,
+          "question": "أيهما أفضل: المؤمن القوي أم الضعيف؟",
+          "gold": [
+            13886
+          ],
+          "displayed": [
+            "13886_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              234,
+              630
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "13886_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 21,
+          "question": "إلام يهدي الصدق وإلام يهدي الكذب؟",
+          "gold": [
+            13751,
+            13753
+          ],
+          "displayed": [
+            "13753_0"
+          ],
+          "retrieval_ranks": [
+            2
+          ],
+          "positions": [
+            [
+              253,
+              720
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "13753_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 22,
+          "question": "ما جزاء الظلم يوم القيامة؟",
+          "gold": [
+            13691
+          ],
+          "displayed": [
+            "13691_0",
+            "13692_0"
+          ],
+          "retrieval_ranks": [
+            2,
+            1
+          ],
+          "positions": [
+            [
+              174,
+              442
+            ],
+            [
+              162,
+              262
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "distinct_text"
+          },
+          "proposed_chunks": [
+            "13691_0",
+            "13692_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 23,
+          "question": "ما تعريف الغيبة عند النبي؟",
+          "gold": [
+            13708
+          ],
+          "displayed": [
+            "13708_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              153,
+              491
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "13708_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 24,
+          "question": "هل تصح الصلاة بغير طهارة؟",
+          "gold": [
+            7718
+          ],
+          "displayed": [
+            "7718_0",
+            "7720_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            4
+          ],
+          "positions": [
+            [
+              361,
+              522
+            ],
+            [
+              0,
+              421
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "qualifier_difference"
+          },
+          "proposed_chunks": [
+            "7718_0",
+            "7720_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 25,
+          "question": "في أي ليالي رمضان تُلتمس ليلة القدر؟",
+          "gold": [
+            9926,
+            9930,
+            9933,
+            9935
+          ],
+          "displayed": [
+            "9935_0",
+            "9937_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              201,
+              1307
+            ],
+            [
+              153,
+              330
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "9935_0",
+            "9937_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 26,
+          "question": "ما حكم صيام يوم عاشوراء؟",
+          "gold": [
+            9802,
+            9803,
+            9805,
+            9806,
+            9808,
+            9813,
+            9821
+          ],
+          "displayed": [
+            "9808_0",
+            "9814_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            4
+          ],
+          "positions": [
+            [
+              247,
+              430
+            ],
+            [
+              340,
+              598
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                false
+              ],
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "unresolved_constraints"
+          },
+          "proposed_chunks": [
+            "9808_0",
+            "9814_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 27,
+          "question": "ما مقدار زكاة الفطر وممّ تُخرج؟",
+          "gold": [
+            9440,
+            9441
+          ],
+          "displayed": [
+            "9440_0",
+            "9444_0"
+          ],
+          "retrieval_ranks": [
+            2,
+            5
+          ],
+          "positions": [
+            [
+              229,
+              442
+            ],
+            [
+              142,
+              375
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "quantity"
+            ],
+            "matrix": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "unresolved_constraints"
+          },
+          "proposed_chunks": [
+            "9440_0",
+            "9444_0"
+          ],
+          "excluded_chunks": []
+        }
+      ]
+    },
+    {
+      "run": "cold7",
+      "sha256": "58c90d8356defa1be86279113a50e352b35dd37b61a0df389f5813ef6ce6f090",
+      "matn": 27,
+      "false_refusals": [],
+      "correct_refusals": 3,
+      "refusal_count": 3,
+      "unchanged_displays": 30,
+      "policies": {
+        "baseline": {
+          "hits": 27,
+          "excerpts": 39,
+          "extra_ids": 9,
+          "characters": 10500
+        },
+        "first_only": {
+          "hits": 22,
+          "excerpts": 27,
+          "extra_ids": 5,
+          "characters": 7191
+        },
+        "exact": {
+          "hits": 27,
+          "excerpts": 39,
+          "extra_ids": 9,
+          "characters": 10500
+        },
+        "guarded": {
+          "hits": 27,
+          "excerpts": 39,
+          "extra_ids": 9,
+          "characters": 10500
+        },
+        "shadow": {
+          "hits": 27,
+          "excerpts": 38,
+          "extra_ids": 9,
+          "characters": 10407
+        }
+      },
+      "lost_rows": {
+        "baseline": [],
+        "first_only": [
+          2,
+          12,
+          14,
+          22,
+          27
+        ],
+        "exact": [],
+        "guarded": [],
+        "shadow": []
+      },
+      "reason_counts": {
+        "single": 15,
+        "distinct_text": 2,
+        "same_speech_review": 1,
+        "number_difference": 4,
+        "qualifier_difference": 3,
+        "unresolved_constraints": 2
+      },
+      "pairs_reversed": 12,
+      "permutation_failures": [],
+      "lost_marker_rows": [],
+      "policy_us": {
+        "median": 191.886,
+        "p95": 868.052
+      },
+      "passed": true,
+      "cases": [
+        {
+          "row": 1,
+          "question": "ما جزاء من صام رمضان إيماناً واحتساباً؟",
+          "gold": [
+            8950
+          ],
+          "displayed": [
+            "8950_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              212,
+              452
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "8950_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 2,
+          "question": "ما هي أركان الإسلام الخمسة؟",
+          "gold": [
+            7296,
+            7297,
+            7298
+          ],
+          "displayed": [
+            "7299_0",
+            "7298_0"
+          ],
+          "retrieval_ranks": [
+            3,
+            5
+          ],
+          "positions": [
+            [
+              208,
+              432
+            ],
+            [
+              192,
+              438
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": false,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "distinct_text"
+          },
+          "proposed_chunks": [
+            "7299_0",
+            "7298_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 3,
+          "question": "ماذا قال النبي عن فضل يوم عرفة؟",
+          "gold": [
+            10443
+          ],
+          "displayed": [
+            "10443_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              248,
+              496
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "10443_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 4,
+          "question": "هل يجوز صيام يوم الشك؟",
+          "gold": [
+            9679
+          ],
+          "displayed": [
+            "9679_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              230,
+              391
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "9679_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 5,
+          "question": "ما الحديث الذي يربط قبول الأعمال بالنية؟",
+          "gold": [
+            12068
+          ],
+          "displayed": [
+            "12068_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              206,
+              535
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "12068_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 6,
+          "question": "كم عدد ركعات صلاة الوتر؟",
+          "gold": [
+            8889,
+            8918,
+            8920,
+            8927,
+            8928,
+            8933
+          ],
+          "displayed": [
+            "8927_0",
+            "8928_0"
+          ],
+          "retrieval_ranks": [
+            2,
+            4
+          ],
+          "positions": [
+            [
+              148,
+              241
+            ],
+            [
+              216,
+              309
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "الوتر",
+              "quantity"
+            ],
+            "matrix": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "keep": [
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "same_speech_review"
+          },
+          "proposed_chunks": [
+            "8928_0"
+          ],
+          "excluded_chunks": [
+            "8927_0"
+          ]
+        },
+        {
+          "row": 7,
+          "question": "ما حكم صيام نبي الله داود؟",
+          "gold": [
+            9890,
+            9895,
+            9900,
+            9901
+          ],
+          "displayed": [
+            "9900_0",
+            "9903_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              237,
+              528
+            ],
+            [
+              292,
+              909
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ],
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "9900_0",
+            "9903_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 8,
+          "question": "هل يوجد أحاديث عن فضل كفالة اليتيم؟",
+          "gold": [
+            14561
+          ],
+          "displayed": [
+            "14561_0"
+          ],
+          "retrieval_ranks": [
+            2
+          ],
+          "positions": [
+            [
+              196,
+              382
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "14561_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 9,
+          "question": "ماذا تفعل إذا نسيت وأكلت وأنت صائم؟",
+          "gold": [
+            9830,
+            9877
+          ],
+          "displayed": [
+            "9877_0"
+          ],
+          "retrieval_ranks": [
+            6
+          ],
+          "positions": [
+            [
+              197,
+              359
+            ]
+          ],
+          "model_order": [
+            null,
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "9877_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 10,
+          "question": "لمن تكون النصيحة في الدين؟",
+          "gold": [
+            7380
+          ],
+          "displayed": [
+            "7380_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              382,
+              565
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7380_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 11,
+          "question": "من هو المسلم الحق كما وصفه النبي؟",
+          "gold": [
+            7346
+          ],
+          "displayed": [
+            "7346_0"
+          ],
+          "retrieval_ranks": [
+            9
+          ],
+          "positions": [
+            [
+              222,
+              344
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7346_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 12,
+          "question": "ما شرط كمال الإيمان في التعامل مع الآخرين؟",
+          "gold": [
+            7354,
+            7355
+          ],
+          "displayed": [
+            "7378_0",
+            "7354_0"
+          ],
+          "retrieval_ranks": [
+            3,
+            5
+          ],
+          "positions": [
+            [
+              152,
+              387
+            ],
+            [
+              183,
+              332
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": false,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "qualifier_difference"
+          },
+          "proposed_chunks": [
+            "7378_0",
+            "7354_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 13,
+          "question": "ما حكم الغش في البيع؟",
+          "gold": [
+            7466,
+            7467
+          ],
+          "displayed": [
+            "7467_0"
+          ],
+          "retrieval_ranks": [
+            6
+          ],
+          "positions": [
+            [
+              229,
+              563
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7467_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 14,
+          "question": "ما فضل الطهارة في الإسلام؟",
+          "gold": [
+            7717
+          ],
+          "displayed": [
+            "7729_0",
+            "7717_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              474,
+              881
+            ],
+            [
+              207,
+              609
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": false,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "7729_0",
+            "7717_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 15,
+          "question": "كم عدد شعب الإيمان وأين موقع الحياء منها؟",
+          "gold": [
+            7336,
+            7337
+          ],
+          "displayed": [
+            "7336_0",
+            "7337_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              227,
+              357
+            ],
+            [
+              152,
+              399
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "quantity"
+            ],
+            "matrix": [
+              [
+                true
+              ],
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "7336_0",
+            "7337_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 16,
+          "question": "ماذا يفعل من كان يؤمن بالله واليوم الآخر؟",
+          "gold": [
+            7357,
+            7358,
+            7360
+          ],
+          "displayed": [
+            "7357_0",
+            "7358_0"
+          ],
+          "retrieval_ranks": [
+            3,
+            4
+          ],
+          "positions": [
+            [
+              177,
+              467
+            ],
+            [
+              143,
+              429
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "qualifier_difference"
+          },
+          "proposed_chunks": [
+            "7357_0",
+            "7358_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 17,
+          "question": "ما فضل ركعتي الفجر؟",
+          "gold": [
+            8859
+          ],
+          "displayed": [
+            "8859_0"
+          ],
+          "retrieval_ranks": [
+            2
+          ],
+          "positions": [
+            [
+              164,
+              273
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "8859_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 18,
+          "question": "ما علاقة إفشاء السلام بدخول الجنة؟",
+          "gold": [
+            7378,
+            7379
+          ],
+          "displayed": [
+            "7378_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              152,
+              387
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "7378_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 19,
+          "question": "ما أجر من دل غيره على عمل خير؟",
+          "gold": [
+            12041
+          ],
+          "displayed": [
+            "12041_0"
+          ],
+          "retrieval_ranks": [
+            3
+          ],
+          "positions": [
+            [
+              253,
+              559
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "12041_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 20,
+          "question": "أيهما أفضل: المؤمن القوي أم الضعيف؟",
+          "gold": [
+            13886
+          ],
+          "displayed": [
+            "13886_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              234,
+              630
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "13886_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 21,
+          "question": "إلام يهدي الصدق وإلام يهدي الكذب؟",
+          "gold": [
+            13751,
+            13753
+          ],
+          "displayed": [
+            "13753_0"
+          ],
+          "retrieval_ranks": [
+            2
+          ],
+          "positions": [
+            [
+              253,
+              720
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "13753_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 22,
+          "question": "ما جزاء الظلم يوم القيامة؟",
+          "gold": [
+            13691
+          ],
+          "displayed": [
+            "13692_0",
+            "13691_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              162,
+              262
+            ],
+            [
+              174,
+              442
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": false,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "distinct_text"
+          },
+          "proposed_chunks": [
+            "13692_0",
+            "13691_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 23,
+          "question": "ما تعريف الغيبة عند النبي؟",
+          "gold": [
+            13708
+          ],
+          "displayed": [
+            "13708_0"
+          ],
+          "retrieval_ranks": [
+            1
+          ],
+          "positions": [
+            [
+              153,
+              491
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              []
+            ],
+            "keep": [
+              0
+            ],
+            "exact": [
+              0
+            ],
+            "guarded": [
+              0
+            ],
+            "reason": "single"
+          },
+          "proposed_chunks": [
+            "13708_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 24,
+          "question": "هل تصح الصلاة بغير طهارة؟",
+          "gold": [
+            7718
+          ],
+          "displayed": [
+            "7718_0",
+            "7720_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            4
+          ],
+          "positions": [
+            [
+              361,
+              522
+            ],
+            [
+              0,
+              421
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "qualifier_difference"
+          },
+          "proposed_chunks": [
+            "7718_0",
+            "7720_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 25,
+          "question": "في أي ليالي رمضان تُلتمس ليلة القدر؟",
+          "gold": [
+            9926,
+            9930,
+            9933,
+            9935
+          ],
+          "displayed": [
+            "9935_0",
+            "9923_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            5
+          ],
+          "positions": [
+            [
+              201,
+              1307
+            ],
+            [
+              137,
+              246
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [],
+            "matrix": [
+              [],
+              []
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "number_difference"
+          },
+          "proposed_chunks": [
+            "9935_0",
+            "9923_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 26,
+          "question": "ما حكم صيام يوم عاشوراء؟",
+          "gold": [
+            9802,
+            9803,
+            9805,
+            9806,
+            9808,
+            9813,
+            9821
+          ],
+          "displayed": [
+            "9808_0",
+            "9814_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            4
+          ],
+          "positions": [
+            [
+              247,
+              430
+            ],
+            [
+              340,
+              598
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": true,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "fast"
+            ],
+            "matrix": [
+              [
+                false
+              ],
+              [
+                true
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "unresolved_constraints"
+          },
+          "proposed_chunks": [
+            "9808_0",
+            "9814_0"
+          ],
+          "excluded_chunks": []
+        },
+        {
+          "row": 27,
+          "question": "ما مقدار زكاة الفطر وممّ تُخرج؟",
+          "gold": [
+            9440,
+            9441
+          ],
+          "displayed": [
+            "9445_0",
+            "9440_0"
+          ],
+          "retrieval_ranks": [
+            1,
+            2
+          ],
+          "positions": [
+            [
+              204,
+              359
+            ],
+            [
+              229,
+              442
+            ]
+          ],
+          "model_order": [
+            null
+          ],
+          "hits": {
+            "baseline": true,
+            "first_only": false,
+            "exact": true,
+            "guarded": true,
+            "shadow": true
+          },
+          "proposal": {
+            "requirements": [
+              "quantity"
+            ],
+            "matrix": [
+              [
+                false
+              ],
+              [
+                false
+              ]
+            ],
+            "keep": [
+              0,
+              1
+            ],
+            "exact": [
+              0,
+              1
+            ],
+            "guarded": [
+              0,
+              1
+            ],
+            "reason": "unresolved_constraints"
+          },
+          "proposed_chunks": [
+            "9445_0",
+            "9440_0"
+          ],
+          "excluded_chunks": []
+        }
+      ]
+    }
+  ]
+}

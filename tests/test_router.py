@@ -105,7 +105,7 @@ def _create_sanad_fixture(db_path: Path) -> None:
         )
         conn.execute("INSERT INTO local_hadith VALUES (8950, 1, 1, 1, 'كتاب الإيمان', 'Faith')")
         conn.execute(
-            "INSERT INTO mis_narrator VALUES ('13', 'Abu Huraira', 'أبو هريرة الدوسي', 'أبو هريرة الدوسي', 'Abu Huraira', 'M', 'Comp')"
+            "INSERT INTO mis_narrator VALUES ('13', 'Abu Huraira', 'أبو هريرة الدوسي', 'أبو هريرة الدوسي', 'Abu Huraira', 'M', 'Comp.(RA)')"
         )
         conn.execute(
             "INSERT INTO mis_narrator VALUES ('30022', 'Zuhayr', 'زهير بن حرب', 'زهير بن حرب', 'Zuhayr', 'M', '3rd')"
@@ -217,7 +217,7 @@ class AgentModeCompositionTests(unittest.TestCase):
         self.assertFalse(resolve_agent_enabled("auto", question="ما حكم الصيام يوم الاثنين؟"))
         self.assertFalse(resolve_agent_enabled("auto"))
 
-    def test_auto_mode_dispatches_text_to_rag_with_sanad_and_chain_to_agent(self) -> None:
+    def test_auto_dispatches_text_to_rag_explicit_id_to_sql_and_topic_to_agent(self) -> None:
         retriever = _TextPipelineDummy()
         with tempfile.TemporaryDirectory() as tmp:
             db_path = Path(tmp) / "sanad.sqlite"
@@ -254,10 +254,17 @@ class AgentModeCompositionTests(unittest.TestCase):
                     self.assertEqual(len(text_out["sanad"]), 1)
                     self.assertEqual(text_out["sanad"][0]["hadith_id"], 8950)
 
-                    chain_out = ans.answer_with_details(
+                    direct = ans.answer_with_details(
                         "من الصحابي الذي روى الحديث رقم 8950؟",
                         retriever,
                         sanad_db_path=db_path,
+                    )
+                    self.assertEqual(mock_agent.call_count, 0)
+                    self.assertEqual(direct["execution"], "direct")
+                    self.assertIn("أبو هريرة الدوسي", direct["answer"])
+
+                    chain_out = ans.answer_with_details(
+                        "من الصحابي الذي روى حديث الصيام؟", retriever, sanad_db_path=db_path
                     )
                     self.assertEqual(mock_gen.call_count, 1)
                     self.assertEqual(mock_agent.call_count, 1)

@@ -31,6 +31,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from sanad_graph import (  # noqa: E402
+    GraphNotBuiltError,
+    SanadGraphError,
     NoAcceptedMisLinkError,
     UnknownLocalHadithError,
     get_local_hadith,

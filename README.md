@@ -1,10 +1,10 @@
 # Musnad — Agentic GraphRAG over Sahih Muslim
 
-**The upgraded default reaches 100% hit@5 on 27 hand-verified questions, averages 96.3% correct citations (`156/162`) and 83.3% correct refusals (`15/18`) across 6 text runs with SQLite sanad chains attached on 95.9% of citations (`211/220`), and answers 100.0% (`25/25`) on frozen chain evaluation with `0` hallucinated narrators.**
+**The upgraded default reaches 100% hit@5 on 27 hand-verified questions, averages 96.3% correct citations (`156/162`) and 83.3% correct refusals (`15/18`) across 6 text runs with SQLite sanad chains attached on 95.9% of citations (`211/220`), and the C5 agent baseline answered 100.0% (`25/25`) on frozen chain evaluation with `0` hallucinated narrators.**
 
 Grounded Arabic question answering over Sahih Muslim, combining dense semantic matn retrieval (`gemini-embedding-001` + HyDE), a hybrid Arabic intent router (`v3`), a tool-calling chain agent (`gemini-4-argon`), and a deterministic transmission-chain (sanad) graph in SQLite (`sanad_graph.sqlite`).
 
-> «مُسنَد» يوجّه أسئلة صحيح مسلم تلقائيًا (`MUSNAD_AGENT=auto`): يمرّ سؤال المتن والفقه عبر مسار الاسترجاع الأحادي السريع ويُرفق تحت كل حديث مستشهد به سنده من قاعدة البيانات، بينما يتولّى الوكيل أسئلة الرواة والأسانيد عبر أدوات البحث وفحص السند دون اختلاق أي اسم راوٍ.
+> في الوضع التلقائي يعرض «مُسنَد» الأسانيد المسجّلة لحديث محدد بمعرّفه المحلي مباشرةً من SQLite. أمّا الأسئلة التي تحتاج بحثًا عن المتن أو تحديد الحديث من موضوعه فيوجّهها إلى مسار الاسترجاع أو الوكيل.
 
 [![Tests](https://github.com/asmaasamyhagag22-design/Hadith-Agentic-GraphRAG/actions/workflows/tests.yml/badge.svg)](https://github.com/asmaasamyhagag22-design/Hadith-Agentic-GraphRAG/actions/workflows/tests.yml)
 ![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)
@@ -59,11 +59,11 @@ Rank: 5 | Hadith ID: 13815 | Chapter: كتاب البر والصلة والآد�
   <img alt="Musnad system architecture" src="docs/assets/musnad-architecture-light.png">
 </picture>
 
-The steps below describe the current `auto` request path: **Intent Router (`v3`) → (Single-Turn Text RAG + Sanad Attachment | Tool-Calling Chain Agent)**.
+The diagram shows the retrieval and agent paths. In `auto`, the [direct sanad lookup](#offline-sanad-lookup) runs first. Only deferred questions reach the v3 router.
 
 ### Request lifecycle
 
-1. **Intent classification (`src/router.py`, `v3`)** — When `MUSNAD_AGENT=auto` (default), deterministic Arabic regexes (`v2` fast path) check for explicit isnad/narrator cues (`0` API calls). On a fast-path miss, `v3` evaluates an L2-regularised logistic regression classifier (`threshold = 0.44`, `src/router_weights.npz`) over the normalised 3072-d `gemini-embedding-001` query vector (`UpgradedRetriever.get_query_embedding` caches it in `query_vec_cache`, incurring **`0` extra embedding API calls** and **`0.0645 ms`** median classifier overhead). If no embedding is available, `v3` falls back to `v2`.
+1. **Intent classification (`src/router.py`, `v3`)** — For deferred questions in `MUSNAD_AGENT=auto` (default), deterministic Arabic regexes (`v2` fast path) check for explicit isnad/narrator cues (`0` API calls). On a fast-path miss, `v3` evaluates an L2-regularised logistic regression classifier (`threshold = 0.44`, `src/router_weights.npz`) over the normalised 3072-d `gemini-embedding-001` query vector (`UpgradedRetriever.get_query_embedding` caches it in `query_vec_cache`, incurring **`0` extra embedding API calls** and **`0.0645 ms`** median classifier overhead). If no embedding is available, `v3` falls back to `v2`.
 2. **Query normalisation, HyDE blending, and dense matn retrieval (`1:0:0:0`)** — On the text path (or inside `search_hadith`), `UpgradedRetriever` strips diacritics, generates a short hypothetical Sahih Muslim *matn* with `gemini-3.8-flash` (`location="global"`, `thinking_level="LOW"`, `temperature=0`), embeds the query (reusing `query_vec_cache`) and HyDE text with `gemini-embedding-001` (`3072d`, `RETRIEVAL_QUERY`), blends `0.7 * q + 0.3 * HyDE_q`, and searches 7,110 diacritic-stripped matn chunks (`460` reference-only follow-ups excluded from `7,570` total chunks) by inner product (`src/retrieve.py`, `src/pipeline.py`). A failed or timed-out API request falls back automatically to `legacy` retrieval (`intfloat/multilingual-e5-base` + BM25 + RRF + `mmarco` reranker).
 3. **Branch dispatch (`auto` composition)** —
    - **`text` path (`src/answer.py`)**: formats the top `k = 5` retrieved hadiths and calls `gemini-4-argon` (`location="global"`, `thinking_level="LOW"`, `temperature=0`), validates strict citations and refusals (`validate_answer` with single retry before refusing), and appends deterministic SQLite sanad chains (`attach_sanad`).
@@ -74,7 +74,7 @@ The steps below describe the current `auto` request path: **Intent Router (`v3`)
 
 ## Agent & tools
 
-Under `MUSNAD_AGENT=auto` (modes: `auto` default | `on` | `off`), `src/router.py` separates hadith-content questions from transmission-chain questions before generation:
+For questions outside the direct grammar in `auto` mode, `src/router.py` separates hadith-content questions from transmission-chain questions before generation:
 
 - **Tools (`src/agent.py`)**:
   - `search_hadith(query)` — invokes the default `UpgradedRetriever` pipeline (`k = 5`), returning `hadith_id`, `chapter`, and vocalised `matn` without isnad text so topical chain queries (e.g., *«من روى حديث كافل اليتيم؟»*) can first resolve the hadith ID.
@@ -168,6 +168,170 @@ The headline routing benchmark (`data/raw/router_fresh2.jsonl`, `n = 60`, out-of
 
 ---
 
+## Offline sanad lookup
+
+With the SQLite graph present, these commands need no Vertex credentials, dense indexes or model downloads. The CLI loads the retriever only when a question needs it, then reuses it within that invocation.
+
+```bash
+MUSNAD_AGENT=auto uv run python -m src.answer \
+  -q "اعرض جميع أسانيد الحديث 9007" \
+  -q "الحديث ٩٠٠٧ ليه كام طريق؟" \
+  -q "اعرض الإسناد الثاني للحديث 9007" \
+  -q "مين رواة الحديث 9008؟" \
+  -q "مين أول راوٍ في سند الحديث 9007؟" \
+  -q "مين آخر راوٍ في سند الحديث 9007؟"
+```
+
+Use the **local corpus ID** (`muslim.json` field `id`). For example, `9008` is `idInBook=1731` and MIS record `2/1875`. Each chain retains its own number and positions in MIS transmission order. The last position is reported as recorded. Companion questions require the MIS generation label on every first position. These are dataset identities, without historical disambiguation or grading.
+
+The parser matches the whole question. Recognised requests with a missing ID ask for clarification. Unlinked local records, unknown IDs, unavailable chains and graph errors have distinct responses. Other requests, including comparisons across different hadiths and questions by topic, defer to the existing pipeline and may use paid APIs. Explicit `on` and `off` modes bypass direct lookup.
+
+For an offline-only caller, use `try_direct`. A return value of `None` means the question was deferred. The structured result includes a status, the requested projection and, for a completed lookup, the underlying graph context.
+
+```python
+from src.deterministic import try_direct
+
+details = try_direct("اعرض الإسناد الثاني للحديث 9007")
+if details is not None:
+    print(details["answer"])
+    print(details["query"], details["result"])
+```
+
+See [EXPERIMENTS §35](EXPERIMENTS.md#sprint-1) for coverage, timing and regression checks. The published C5 and router tables report the historical experiments.
+
+## Compare recorded chains of one hadith
+
+Use a **single local hadith ID**. Omit the chain numbers to analyse every recorded variant, or select two or more distinct `sanad_no` values. These examples run locally in `auto` with the graph present.
+
+```bash
+MUSNAD_AGENT=auto uv run python -m src.answer \
+  -q "قارن بين أسانيد الحديث 9007" \
+  -q "قارن بين الطريقين ٣ و٦ للحديث 7826" \
+  -q "مين الرواة المشتركين بين جميع طرق الحديث 7842؟" \
+  -q "اعرض الرواة المنفردين في أسانيد الحديث 9007" \
+  -q "ما علاقات النقل المشتركة بين طرق الحديث 10423؟" \
+  -q "أين تختلف أسانيد الحديث 9007؟" \
+  -q "أين تلتقي أسانيد الحديث 10423؟"
+```
+
+For 9007 the paths share four MIS identifiers and two directed steps. They diverge after Hisham ibn Urwa and meet again at Muhammad ibn Abd Allah ibn Numayr. In 10423 one path has an extra record. A gap in the alignment preserves the later matches at their original positions. It makes no historical claim about a missing narrator.
+
+With more than two paths, the default comparison summarises the group. Select two paths for aligned columns. A single path returns `PARTIAL`. Invalid selections never silently narrow the scope. Name collisions and unmapped records carry identity warnings. These results describe MIS records and do not grade chains or establish historical identity.
+
+```python
+from src.deterministic import try_direct
+
+details = try_direct("قارن بين الطريق الأول والثالث للحديث 7842")
+result = details["result"]
+if "comparison" in result:
+    report = result["comparison"]
+    print(report["selected_chain_ids"], report["identity_warnings"])
+    for pair in report["pairs"]:
+        print(pair["left"], pair["right"], pair["regions"])
+```
+
+- `result.evidence` retains the full source context and linkage. `result.chains` contains the selected paths. Numbers are canonicalised in numeric order.
+- Within `result.comparison`, `nodes` and `edges` give per-path positions. Each scope is `all`, `some` or `exclusive` within the selection. Edge positions identify the sender, followed immediately by the receiver.
+- Each pair contains shared IDs and directed edges, matches, aligned columns and differing regions. Coordinates are one-based positions in the left and right paths. A null coordinate is a display gap. A null `after` or `before` means the difference extends to the start or end. An ambiguous alignment is marked explicitly.
+- [EXPERIMENTS §36](EXPERIMENTS.md#sprint-2) documents independent verification and offline replay of all 11,271 pairs.
+
+## Optional source verification (Sprint 3)
+
+`MUSNAD_VERIFICATION=on` limits generated answers to a selection of request-specific evidence IDs. The renderer copies a continuous passage from the pinned Arabic record or computes a graph result from the recorded paths. The default remains `off` to preserve the existing explanatory answers. Direct queries keep their offline execution in both modes.
+
+```bash
+# Offline example with a preselected passage, followed by source checks
+uv run python -m src.benchmark_verification --demo
+uv run python -m src.benchmark_verification --cached-golden
+MUSNAD_VERIFICATION=on uv run python -m src.answer -q "قارن أسانيد الحديث 9007"
+
+# Live generation consumes API quota. Set OPENAI_API_KEY in your local .env.
+MUSNAD_PROVIDER=openai MUSNAD_VERIFICATION=on uv run python -m src.answer \
+  -q "ما جزاء من صام رمضان إيماناً واحتساباً؟"
+
+# Paid paired experiment. Supply a new output filename on each run.
+MUSNAD_PROVIDER=openai uv run python -m src.benchmark_verification \
+  --live data/processed/paired_run.jsonl
+```
+
+- `MUSNAD_PROVIDER=vertex` is the default. The optional [OpenAI Responses API](https://developers.openai.com/api/docs/quickstart) transport uses GPT-4.1 mini for generation and [tool calls](https://developers.openai.com/api/docs/guides/function-calling). With OpenAI selected, the upgraded retrieval pipeline uses stored Gemini query and HyDE vectors where available, a stored query vector alone when HyDE is missing, and the local legacy retriever for unseen queries. Keep the existing indexes, caches and local model weights available. The direct CLI and offline demo need no API key.
+- `answer_with_details` exposes `verification.status`, `claims`, `reasons` and `excluded`. Quote offsets are zero-based, end-exclusive Unicode character positions in the original record's `arabic` field. Graph positions start at one. Each result describes recorded MIS identities only.
+- `VERIFIED` covers source fidelity and structural consistency. A model can still choose the wrong passage or omit a requested point. The paired benchmark holds the retrieved candidates fixed per question and records both answers, selections, retries, usage and elapsed time. See [Sprint 3 measurements and limits](EXPERIMENTS.md#sprint-3).
+
+## Adaptive retrieval for unseen Arabic questions (Sprint 3.1)
+
+The opt-in `adaptive` pipeline defaults to `text-embedding-3-large` for both documents and new queries, with a separately trained intent classifier. Generated answers always use source verification here. The default remains `upgraded`. See [experiment results, costs and limitations](EXPERIMENTS.md#sprint-31).
+
+Set `OPENAI_API_KEY` locally in `.env`. Prepare the original chunks, the graph and `data/processed/doc_expansions_g38flash.jsonl` for the measured configuration. The commands below use paid APIs. Index creation resumes from saved batches. Reusing the same complete index incurs no new embedding calls. Router training embeds the training split each time.
+
+```bash
+uv run python -m src.adaptive_index
+uv run python -m src.adaptive_router
+MUSNAD_PROVIDER=openai MUSNAD_RETRIEVAL_PIPELINE=adaptive MUSNAD_VERIFICATION=on \
+  uv run python -m src.answer -q "لو حد أكل وهو ناسي إنه صايم، يكمل صيامه؟"
+```
+
+Only the retrieved original passages and recorded graph facts can appear as evidence. Search descriptions and model suggestions only affect retrieval. A missing dense index or failed embedding request activates lexical fallback. A missing expansion file reduces recall. Check `pipeline_config` for both conditions. Generation still needs the API. The local usage ledger covers embedding calls and evaluation generation, excluding ordinary CLI generation.
+
+### Offline evidence replay
+
+Verified adaptive text answers include a read-only `verification.evidence_shadow` proposal. Its `keep` indices are zero-based positions in the ordered, source-verified claims. The answer, attached chains and refusal logic still use the full selection. New logs record model and filtered chunk order inside each attempt and the displayed quote IDs separately from the sorted `cited` set.
+
+With the local source, processed chunks and archived runs available, run the following command. The optional report path must be new.
+
+```bash
+.venv/bin/python -m src.replay_evidence --output data/processed/adaptive/replay-review.json
+```
+
+The default replay uses `studio/golden001`, `cold6` and `cold7` under `data/processed/adaptive`. It validates the final selections and replays the recorded display without network access. It cannot reproduce unrecorded pre-filter choices or judge semantic adequacy. See the [per-question audit](docs/SPRINT_3_1_A_METRICS.json) and [release decision](EXPERIMENTS.md#sprint-31a).
+
+### Google AI Studio embeddings and OpenAI generation
+
+Set `GEMINI_API_KEY` and `OPENAI_API_KEY` locally in `.env`. The adaptive path sends searches to the selected embedding API and evidence selection to OpenAI. The Gemini client uses the [Gemini Developer API](https://ai.google.dev/gemini-api/docs/api-key) directly and needs no Vertex credentials. No keys belong in the repository.
+
+```bash
+# For the pinned Vertex snapshot only. Verifies a live sample and imports into a separate directory.
+uv run python -m src.import_vertex_index --live
+
+# Build missing vectors and train the model-specific router. These commands use API quota.
+uv run python -m src.adaptive_index --model gemini-embedding-001
+uv run python -m src.adaptive_router --model gemini-embedding-001
+
+# Live hybrid example, once the index and router are ready
+MUSNAD_PROVIDER=openai MUSNAD_RETRIEVAL_PIPELINE=adaptive \
+  MUSNAD_EMBEDDING_MODEL=gemini-embedding-001 MUSNAD_VERIFICATION=on \
+  uv run python -m src.answer -q "لو حد أكل وهو ناسي إنه صايم، يكمل صيامه؟"
+```
+
+Gemini 2 needs its own index and router. Serving never loads a partial index. For the OpenAI-only adaptive configuration, omit `MUSNAD_EMBEDDING_MODEL`. See [AI Studio measurements and limits](EXPERIMENTS.md#studio-embeddings).
+
+#### Daily Gemini 2 indexing
+
+A systemd user timer runs at 11:15 Africa/Cairo in the original Linux checkout. The previous Codex automation is paused. Sign in to Ubuntu to start the user manager. A missed calendar event runs on login or wake, and the startup check recovers an interrupted build. A closed laptop cannot process requests while asleep or powered off. Unused quota from a previous Pacific day cannot be recovered. The timer disables itself after the final index passes validation. Training, evaluation and serving changes remain separate.
+
+```bash
+# Inspect the schedule, recent runs and offline index status
+systemctl --user list-timers --all musnad-embeddings.timer
+journalctl --user -u musnad-embeddings.service -n 20 --no-pager
+.venv/bin/python -m src.daily_embeddings --status
+
+# Resume a due run through the same service
+systemctl --user start musnad-embeddings.service
+```
+
+The one-time `--init` has pinned the corpus and free-tier key on this machine. Repeating it cannot change the pin. A key digest cannot detect an upgrade to paid billing on the same project. **Keep billing disabled while this job runs.** Before changing the key, project or billing, pause the timer with `systemctl --user disable --now musnad-embeddings.timer` and stop any remaining service with `systemctl --user stop musnad-embeddings.service`. The generic manual index builder bypasses the daily policy.
+
+The [unit files](ops/systemd) target `%h/project/Rag_project/sanad`. To restore the schedule in this checkout with its existing batches, ledger and pin, use the following commands. Adjust both paths in the service first if the checkout has moved.
+
+```bash
+systemd-analyze --user verify ops/systemd/musnad-embeddings.{timer,service}
+install -Dm644 -t "$HOME/.config/systemd/user" ops/systemd/musnad-embeddings.{timer,service}
+systemctl --user daemon-reload
+systemctl --user enable --now musnad-embeddings.timer
+```
+
+A temporary network failure or busy lock schedules a retry after 15 minutes. A failed connection releases the reservation. A timeout after sending keeps it. A daily limit waits for the next day. Key or integrity errors require investigation. The [daily report](data/processed/adaptive/studio/daily.md) lives locally beside `daily.jsonl` (attempts and progress), `usage.jsonl` (API usage) and the private pin. These files are ignored by Git. See the [experiment log](EXPERIMENTS.md#daily-systemd) for the migration and tests.
+
 ## Sanad graph
 
 Built deterministically from the frozen MIS workbooks and accepted linkage artifact into SQLite (`data/processed/sanad_graph.sqlite`, rebuild time `9.0` s, `13.8` MB) via `src/build_sanad_graph.py`.
@@ -248,7 +412,7 @@ uv run python -m src.smoke_auto_cli
 uv sync
 ```
 
-Configure Vertex AI Application Default Credentials and set these values in `.env`. Set `MUSNAD_RETRIEVAL_PIPELINE=legacy` for local retrieval, or override routing with `MUSNAD_AGENT=auto|on|off` (`auto` by default). The answer generator and agent still use Vertex AI.
+For [offline sanad lookup](#offline-sanad-lookup), use the existing graph or build it with `uv run python -m src.build_sanad_graph` from the local MIS files and frozen linkage. For generation and retrieval, configure Vertex AI Application Default Credentials and set these values in `.env`. Set `MUSNAD_RETRIEVAL_PIPELINE=legacy` for local retrieval, or override routing with `MUSNAD_AGENT=auto|on|off` (`auto` by default). The answer generator and agent still use Vertex AI.
 
 ```ini
 GOOGLE_GENAI_USE_VERTEXAI=True
@@ -294,7 +458,10 @@ src/
 ├── embed.py, lexical.py       # e5 dense embeddings, Arabic BM25, Reciprocal Rank Fusion
 ├── retrieve.py, rerank.py     # Retriever, HybridRetriever, UpgradedRetriever (with query_vec_cache & legacy fallback)
 ├── router.py, router_weights.npz  # v2 regex fast path + v3 logistic-regression intent classifier
-├── pipeline.py                # unified factory resolving upgraded|legacy & MUSNAD_AGENT=auto|on|off
+├── deterministic/             # explicit-ID parser, graph executor, validation and Arabic rendering
+├── sanad_analysis/            # occurrence indexes, pairwise alignment, validation and comparison output
+├── benchmark_deterministic.py, benchmark_sanad_analysis.py # offline timing and replay
+├── pipeline.py, agent_mode.py # unified factory resolving upgraded|legacy & MUSNAD_AGENT=auto|on|off
 ├── agent.py, sanad_names.py   # gemini-4-argon tool agent (search_hadith + get_isnad) & narrator validator
 ├── answer.py                  # single-turn generation, citation validator, SQLite attach_sanad, CLI
 ├── evaluate.py, answer_eval.py, evaluate_router.py, chain_eval.py, validate_golden.py, smoke_test.py, smoke_auto_cli.py

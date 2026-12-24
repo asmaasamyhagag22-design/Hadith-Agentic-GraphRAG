@@ -10,7 +10,10 @@ import re
 
 from rank_bm25 import BM25Okapi
 
-from utils import strip_diacritics
+if __package__:
+    from .utils import strip_diacritics
+else:
+    from utils import strip_diacritics
 
 # أي حاجة مش حرف عربي أو رقم بتبقى فاصل: علامات الترقيم،
 # ورموز التنسيق اللي جوة النص زي ‏ و ‎.

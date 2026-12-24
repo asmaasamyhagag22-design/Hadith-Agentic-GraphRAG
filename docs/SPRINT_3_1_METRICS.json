@@ -1,0 +1,1477 @@
+{
+  "stages": {
+    "text-embedding-3-small/index": {
+      "calls": 39,
+      "input": 1215511,
+      "output": 0,
+      "cached": 0,
+      "usd": 0.02431022
+    },
+    "text-embedding-3-small/diagnose": {
+      "calls": 1,
+      "input": 27,
+      "output": 0,
+      "cached": 0,
+      "usd": 5.4e-07
+    },
+    "text-embedding-3-small/router_train": {
+      "calls": 4,
+      "input": 25536,
+      "output": 0,
+      "cached": 0,
+      "usd": 0.00051072
+    },
+    "text-embedding-3-small/retrieval_synthetic_eval": {
+      "calls": 2,
+      "input": 7204,
+      "output": 0,
+      "cached": 0,
+      "usd": 0.00014408
+    },
+    "text-embedding-3-small/routing_test": {
+      "calls": 3,
+      "input": 4876,
+      "output": 0,
+      "cached": 0,
+      "usd": 9.752e-05
+    },
+    "text-embedding-3-large/index": {
+      "calls": 38,
+      "input": 1182464,
+      "output": 0,
+      "cached": 0,
+      "usd": 0.15372032
+    },
+    "text-embedding-3-large/router_train": {
+      "calls": 8,
+      "input": 50898,
+      "output": 0,
+      "cached": 0,
+      "usd": 0.00661674
+    },
+    "text-embedding-3-large/retrieval_synthetic_eval": {
+      "calls": 6,
+      "input": 21612,
+      "output": 0,
+      "cached": 0,
+      "usd": 0.00280956
+    },
+    "text-embedding-3-large/ablation": {
+      "calls": 2,
+      "input": 7291,
+      "output": 0,
+      "cached": 0,
+      "usd": 0.00094783
+    },
+    "text-embedding-3-large/hyde_test": {
+      "calls": 2,
+      "input": 18644,
+      "output": 0,
+      "cached": 0,
+      "usd": 0.00242372
+    },
+    "text-embedding-3-large/routing_test": {
+      "calls": 9,
+      "input": 14628,
+      "output": 0,
+      "cached": 0,
+      "usd": 0.00190164
+    },
+    "text-embedding-3-large/query": {
+      "calls": 327,
+      "input": 10279,
+      "output": 0,
+      "cached": 0,
+      "usd": 0.00133627
+    },
+    "gpt-4.1-mini/cold1": {
+      "calls": 41,
+      "input": 51387,
+      "output": 1609,
+      "cached": 0,
+      "usd": 0.0231292
+    },
+    "gpt-4.1-mini/probes1": {
+      "calls": 12,
+      "input": 16000,
+      "output": 375,
+      "cached": 1792,
+      "usd": 0.0064624
+    },
+    "gpt-4.1-mini/cold2": {
+      "calls": 62,
+      "input": 54294,
+      "output": 9358,
+      "cached": 0,
+      "usd": 0.0366904
+    },
+    "gpt-4.1-mini/cold3": {
+      "calls": 40,
+      "input": 61548,
+      "output": 1790,
+      "cached": 0,
+      "usd": 0.0274832
+    },
+    "gpt-4.1-mini/cold4": {
+      "calls": 40,
+      "input": 61220,
+      "output": 1728,
+      "cached": 3712,
+      "usd": 0.0261392
+    },
+    "gpt-4.1-mini/fixed1": {
+      "calls": 28,
+      "input": 35347,
+      "output": 1586,
+      "cached": 0,
+      "usd": 0.0166764
+    },
+    "gpt-4.1-mini/probes2": {
+      "calls": 12,
+      "input": 18953,
+      "output": 349,
+      "cached": 0,
+      "usd": 0.0081396
+    },
+    "gpt-4.1-mini/cold5": {
+      "calls": 39,
+      "input": 58943,
+      "output": 1764,
+      "cached": 0,
+      "usd": 0.0263996
+    },
+    "gpt-4.1-mini/probes3": {
+      "calls": 11,
+      "input": 16026,
+      "output": 371,
+      "cached": 0,
+      "usd": 0.007004
+    },
+    "gpt-4.1-mini/cold6": {
+      "calls": 39,
+      "input": 59068,
+      "output": 1686,
+      "cached": 0,
+      "usd": 0.0263248
+    },
+    "gpt-4.1-mini/cold7": {
+      "calls": 41,
+      "input": 62821,
+      "output": 1881,
+      "cached": 0,
+      "usd": 0.028138
+    }
+  },
+  "estimated_usd": 0.42740596,
+  "runs": {
+    "data/processed/adaptive/cold1.jsonl": {
+      "n": 33,
+      "matn_with_gold": 27,
+      "hit": 23,
+      "misses": [
+        2,
+        4,
+        11,
+        12
+      ],
+      "retrieved": 25,
+      "extras": 10,
+      "extra_ids": {
+        "2": [
+          7299
+        ],
+        "4": [
+          9816
+        ],
+        "7": [
+          9902,
+          9903
+        ],
+        "11": [
+          13047
+        ],
+        "12": [
+          7378
+        ],
+        "14": [
+          7729,
+          13443
+        ],
+        "22": [
+          13692
+        ],
+        "24": [
+          7720
+        ]
+      },
+      "matn_cited": 34,
+      "false_refusals": 0,
+      "refusals": [
+        3,
+        3
+      ],
+      "quotes_checked": 35,
+      "status": {
+        "VERIFIED": 28,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "PARTIAL": 1
+      },
+      "calls": 41,
+      "graph": [
+        {
+          "cited": [
+            12068
+          ],
+          "claims": [
+            "quote",
+            "GET_CHAIN"
+          ],
+          "status": "PARTIAL"
+        },
+        {
+          "cited": [
+            14561
+          ],
+          "claims": [
+            "GET_FIRST_NARRATOR"
+          ],
+          "status": "VERIFIED"
+        },
+        {
+          "cited": [],
+          "claims": [],
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "direct_calls": 0,
+      "route_paths": {},
+      "fallbacks": 0,
+      "first_ms": 3739.555,
+      "median_ms": 1696.16,
+      "p95_ms": 5424.27,
+      "warm": {
+        "n": 0,
+        "stable": 0
+      }
+    },
+    "data/processed/adaptive/cold2.jsonl": {
+      "n": 33,
+      "matn_with_gold": 27,
+      "hit": 18,
+      "misses": [
+        4,
+        7,
+        11,
+        12,
+        13,
+        14,
+        16,
+        25,
+        27
+      ],
+      "retrieved": 21,
+      "extras": 15,
+      "extra_ids": {
+        "2": [
+          7299
+        ],
+        "3": [
+          9907
+        ],
+        "4": [
+          8449
+        ],
+        "11": [
+          12029
+        ],
+        "12": [
+          7378
+        ],
+        "17": [
+          8645
+        ],
+        "19": [
+          13916
+        ],
+        "22": [
+          13692
+        ],
+        "24": [
+          7720
+        ],
+        "25": [
+          9923,
+          9928,
+          9937
+        ],
+        "26": [
+          9814
+        ],
+        "27": [
+          9444,
+          9445
+        ]
+      },
+      "matn_cited": 36,
+      "false_refusals": 0,
+      "refusals": [
+        3,
+        3
+      ],
+      "quotes_checked": 37,
+      "status": {
+        "VERIFIED": 24,
+        "SOURCE_ERROR": 4,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "PARTIAL": 1
+      },
+      "calls": 62,
+      "graph": [
+        {
+          "cited": [
+            12068
+          ],
+          "claims": [
+            "quote"
+          ],
+          "status": "PARTIAL"
+        },
+        {
+          "cited": [
+            14561
+          ],
+          "claims": [
+            "GET_FIRST_NARRATOR"
+          ],
+          "status": "VERIFIED"
+        },
+        {
+          "cited": [],
+          "claims": [],
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "direct_calls": 0,
+      "route_paths": {},
+      "fallbacks": 0,
+      "first_ms": 9243.82,
+      "median_ms": 4195.61,
+      "p95_ms": 20545.63,
+      "warm": {
+        "n": 0,
+        "stable": 0
+      }
+    },
+    "data/processed/adaptive/cold3.jsonl": {
+      "n": 33,
+      "matn_with_gold": 27,
+      "hit": 27,
+      "misses": [],
+      "retrieved": 27,
+      "extras": 11,
+      "extra_ids": {
+        "1": [
+          8948
+        ],
+        "2": [
+          7299
+        ],
+        "7": [
+          9903
+        ],
+        "11": [
+          12029
+        ],
+        "12": [
+          7378
+        ],
+        "14": [
+          7729
+        ],
+        "22": [
+          13692
+        ],
+        "24": [
+          7720
+        ],
+        "25": [
+          9937
+        ],
+        "26": [
+          9814
+        ],
+        "27": [
+          9445
+        ]
+      },
+      "matn_cited": 41,
+      "false_refusals": 0,
+      "refusals": [
+        3,
+        3
+      ],
+      "quotes_checked": 41,
+      "status": {
+        "VERIFIED": 28,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "PARTIAL": 1
+      },
+      "calls": 40,
+      "graph": [
+        {
+          "cited": [
+            12068
+          ],
+          "claims": [
+            "LIST_NARRATORS"
+          ],
+          "status": "PARTIAL"
+        },
+        {
+          "cited": [
+            14561
+          ],
+          "claims": [
+            "GET_FIRST_NARRATOR"
+          ],
+          "status": "VERIFIED"
+        },
+        {
+          "cited": [],
+          "claims": [],
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "direct_calls": 0,
+      "route_paths": {},
+      "fallbacks": 0,
+      "first_ms": 2403.329,
+      "median_ms": 1709.44,
+      "p95_ms": 6018.78,
+      "warm": {
+        "n": 0,
+        "stable": 0
+      }
+    },
+    "data/processed/adaptive/cold4.jsonl": {
+      "n": 33,
+      "matn_with_gold": 27,
+      "hit": 27,
+      "misses": [],
+      "retrieved": 27,
+      "extras": 11,
+      "extra_ids": {
+        "1": [
+          8948
+        ],
+        "2": [
+          7299
+        ],
+        "7": [
+          9903
+        ],
+        "11": [
+          12029
+        ],
+        "12": [
+          7378
+        ],
+        "14": [
+          7729
+        ],
+        "22": [
+          13692
+        ],
+        "24": [
+          7720
+        ],
+        "25": [
+          9928
+        ],
+        "26": [
+          9814
+        ],
+        "27": [
+          9444
+        ]
+      },
+      "matn_cited": 41,
+      "false_refusals": 0,
+      "refusals": [
+        3,
+        3
+      ],
+      "quotes_checked": 41,
+      "status": {
+        "VERIFIED": 28,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "PARTIAL": 1
+      },
+      "calls": 40,
+      "graph": [
+        {
+          "cited": [
+            12068
+          ],
+          "claims": [
+            "LIST_NARRATORS"
+          ],
+          "status": "PARTIAL"
+        },
+        {
+          "cited": [
+            14561
+          ],
+          "claims": [
+            "GET_FIRST_NARRATOR"
+          ],
+          "status": "VERIFIED"
+        },
+        {
+          "cited": [],
+          "claims": [],
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "direct_calls": 0,
+      "route_paths": {
+        "dense": 30,
+        "rule": 3
+      },
+      "fallbacks": 0,
+      "first_ms": 3073.592,
+      "median_ms": 1803.48,
+      "p95_ms": 3909.22,
+      "warm": {
+        "n": 30,
+        "stable": 30,
+        "median_ms": 42.55,
+        "p95_ms": 55.94
+      }
+    },
+    "data/processed/adaptive/cold5.jsonl": {
+      "n": 33,
+      "matn_with_gold": 27,
+      "hit": 26,
+      "misses": [
+        4
+      ],
+      "retrieved": 27,
+      "extras": 10,
+      "extra_ids": {
+        "2": [
+          7299
+        ],
+        "4": [
+          9914
+        ],
+        "7": [
+          9903
+        ],
+        "12": [
+          7378
+        ],
+        "14": [
+          13443
+        ],
+        "22": [
+          13692
+        ],
+        "24": [
+          7720
+        ],
+        "25": [
+          9937
+        ],
+        "26": [
+          9814
+        ],
+        "27": [
+          9445
+        ]
+      },
+      "matn_cited": 40,
+      "false_refusals": 0,
+      "refusals": [
+        3,
+        3
+      ],
+      "quotes_checked": 41,
+      "status": {
+        "VERIFIED": 28,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "PARTIAL": 1
+      },
+      "calls": 39,
+      "graph": [
+        {
+          "cited": [
+            12068
+          ],
+          "claims": [
+            "quote"
+          ],
+          "status": "PARTIAL"
+        },
+        {
+          "cited": [
+            14561
+          ],
+          "claims": [
+            "GET_FIRST_NARRATOR"
+          ],
+          "status": "VERIFIED"
+        },
+        {
+          "cited": [],
+          "claims": [],
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "direct_calls": 0,
+      "route_paths": {
+        "dense": 30,
+        "rule": 3
+      },
+      "fallbacks": 0,
+      "first_ms": 2432.459,
+      "median_ms": 2038.88,
+      "p95_ms": 4122.73,
+      "warm": {
+        "n": 30,
+        "stable": 30,
+        "median_ms": 40.45,
+        "p95_ms": 57.99
+      }
+    },
+    "data/processed/adaptive/cold6.jsonl": {
+      "n": 33,
+      "matn_with_gold": 27,
+      "hit": 27,
+      "misses": [],
+      "retrieved": 27,
+      "extras": 9,
+      "extra_ids": {
+        "2": [
+          7299
+        ],
+        "7": [
+          9903
+        ],
+        "12": [
+          7378
+        ],
+        "14": [
+          13443
+        ],
+        "22": [
+          13692
+        ],
+        "24": [
+          7720
+        ],
+        "25": [
+          9937
+        ],
+        "26": [
+          9814
+        ],
+        "27": [
+          9444
+        ]
+      },
+      "matn_cited": 39,
+      "false_refusals": 0,
+      "refusals": [
+        3,
+        3
+      ],
+      "quotes_checked": 40,
+      "status": {
+        "VERIFIED": 28,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "PARTIAL": 1
+      },
+      "calls": 39,
+      "graph": [
+        {
+          "cited": [
+            12068
+          ],
+          "claims": [
+            "quote",
+            "LIST_NARRATORS"
+          ],
+          "status": "PARTIAL"
+        },
+        {
+          "cited": [
+            14561
+          ],
+          "claims": [
+            "GET_FIRST_NARRATOR"
+          ],
+          "status": "VERIFIED"
+        },
+        {
+          "cited": [],
+          "claims": [],
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "direct_calls": 0,
+      "route_paths": {
+        "dense": 30,
+        "rule": 3
+      },
+      "fallbacks": 0,
+      "first_ms": 2331.805,
+      "median_ms": 1813.08,
+      "p95_ms": 4384.23,
+      "warm": {
+        "n": 30,
+        "stable": 30,
+        "median_ms": 42.63,
+        "p95_ms": 54.58
+      }
+    },
+    "data/processed/adaptive/cold7.jsonl": {
+      "n": 33,
+      "matn_with_gold": 27,
+      "hit": 27,
+      "misses": [],
+      "retrieved": 27,
+      "extras": 9,
+      "extra_ids": {
+        "2": [
+          7299
+        ],
+        "7": [
+          9903
+        ],
+        "12": [
+          7378
+        ],
+        "14": [
+          7729
+        ],
+        "22": [
+          13692
+        ],
+        "24": [
+          7720
+        ],
+        "25": [
+          9923
+        ],
+        "26": [
+          9814
+        ],
+        "27": [
+          9445
+        ]
+      },
+      "matn_cited": 39,
+      "false_refusals": 0,
+      "refusals": [
+        3,
+        3
+      ],
+      "quotes_checked": 39,
+      "status": {
+        "VERIFIED": 28,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "PARTIAL": 1
+      },
+      "calls": 41,
+      "graph": [
+        {
+          "cited": [
+            12068
+          ],
+          "claims": [
+            "LIST_NARRATORS"
+          ],
+          "status": "PARTIAL"
+        },
+        {
+          "cited": [
+            14561
+          ],
+          "claims": [
+            "GET_FIRST_NARRATOR"
+          ],
+          "status": "VERIFIED"
+        },
+        {
+          "cited": [],
+          "claims": [],
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "direct_calls": 0,
+      "route_paths": {
+        "dense": 30,
+        "rule": 3
+      },
+      "fallbacks": 0,
+      "first_ms": 2366.761,
+      "median_ms": 1865.87,
+      "p95_ms": 5427.08,
+      "warm": {
+        "n": 30,
+        "stable": 30,
+        "median_ms": 39.71,
+        "p95_ms": 54.77
+      }
+    },
+    "data/processed/adaptive/fixed1.jsonl": {
+      "n": 30,
+      "matn_with_gold": 27,
+      "hit": 27,
+      "misses": [],
+      "retrieved": 27,
+      "extras": 15,
+      "extra_ids": {
+        "1": [
+          8949
+        ],
+        "2": [
+          7299
+        ],
+        "3": [
+          9908
+        ],
+        "7": [
+          9903
+        ],
+        "10": [
+          7384
+        ],
+        "11": [
+          7345
+        ],
+        "14": [
+          8693
+        ],
+        "16": [
+          11659
+        ],
+        "17": [
+          8860
+        ],
+        "19": [
+          13916
+        ],
+        "22": [
+          13692
+        ],
+        "24": [
+          7720
+        ],
+        "25": [
+          9937
+        ],
+        "26": [
+          9814
+        ],
+        "27": [
+          9445
+        ]
+      },
+      "matn_cited": 46,
+      "false_refusals": 0,
+      "refusals": [
+        3,
+        3
+      ],
+      "quotes_checked": 46,
+      "status": {
+        "VERIFIED": 27,
+        "INSUFFICIENT_EVIDENCE": 3
+      },
+      "calls": 28,
+      "graph": [],
+      "direct_calls": 0,
+      "route_paths": {},
+      "fallbacks": 0,
+      "first_ms": 1469.34,
+      "median_ms": 1338.84,
+      "p95_ms": 1888.67,
+      "warm": {
+        "n": 0,
+        "stable": 0
+      }
+    },
+    "data/processed/adaptive/probes1.jsonl": {
+      "n": 10,
+      "matn_with_gold": 3,
+      "hit": 3,
+      "misses": [],
+      "retrieved": 3,
+      "extras": 0,
+      "extra_ids": {},
+      "matn_cited": 6,
+      "false_refusals": 0,
+      "refusals": [
+        2,
+        2
+      ],
+      "quotes_checked": 6,
+      "status": {
+        "VERIFIED": 8,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "calls": 12,
+      "graph": [
+        {
+          "cited": [
+            12068
+          ],
+          "claims": [
+            "GET_FIRST_NARRATOR"
+          ],
+          "status": "VERIFIED"
+        },
+        {
+          "cited": [
+            14561
+          ],
+          "claims": [
+            "LIST_NARRATORS"
+          ],
+          "status": "VERIFIED"
+        }
+      ],
+      "direct_calls": 0,
+      "route_paths": {},
+      "fallbacks": 0,
+      "first_ms": 2457.38,
+      "median_ms": 1728.23,
+      "p95_ms": 7024.86,
+      "warm": {
+        "n": 0,
+        "stable": 0
+      }
+    },
+    "data/processed/adaptive/probes2.jsonl": {
+      "n": 10,
+      "matn_with_gold": 3,
+      "hit": 3,
+      "misses": [],
+      "retrieved": 3,
+      "extras": 1,
+      "extra_ids": {
+        "4": [
+          8949
+        ]
+      },
+      "matn_cited": 5,
+      "false_refusals": 1,
+      "refusals": [
+        2,
+        2
+      ],
+      "quotes_checked": 6,
+      "status": {
+        "VERIFIED": 7,
+        "INSUFFICIENT_EVIDENCE": 3
+      },
+      "calls": 12,
+      "graph": [
+        {
+          "cited": [
+            12068
+          ],
+          "claims": [
+            "GET_FIRST_NARRATOR"
+          ],
+          "status": "VERIFIED"
+        },
+        {
+          "cited": [
+            14561
+          ],
+          "claims": [
+            "quote"
+          ],
+          "status": "VERIFIED"
+        }
+      ],
+      "direct_calls": 0,
+      "route_paths": {
+        "dense": 9
+      },
+      "fallbacks": 0,
+      "first_ms": 2241.967,
+      "median_ms": 1807.26,
+      "p95_ms": 6512.13,
+      "warm": {
+        "n": 7,
+        "stable": 7,
+        "median_ms": 50.27,
+        "p95_ms": 60.02
+      }
+    },
+    "data/processed/adaptive/probes3.jsonl": {
+      "n": 10,
+      "matn_with_gold": 3,
+      "hit": 3,
+      "misses": [],
+      "retrieved": 3,
+      "extras": 0,
+      "extra_ids": {},
+      "matn_cited": 5,
+      "false_refusals": 0,
+      "refusals": [
+        2,
+        2
+      ],
+      "quotes_checked": 5,
+      "status": {
+        "VERIFIED": 8,
+        "INSUFFICIENT_EVIDENCE": 2
+      },
+      "calls": 11,
+      "graph": [
+        {
+          "cited": [
+            12068
+          ],
+          "claims": [
+            "GET_FIRST_NARRATOR"
+          ],
+          "status": "VERIFIED"
+        },
+        {
+          "cited": [
+            14561
+          ],
+          "claims": [
+            "LIST_NARRATORS"
+          ],
+          "status": "VERIFIED"
+        }
+      ],
+      "direct_calls": 0,
+      "route_paths": {
+        "dense": 9
+      },
+      "fallbacks": 0,
+      "first_ms": 2919.86,
+      "median_ms": 1917.14,
+      "p95_ms": 6700.21,
+      "warm": {
+        "n": 7,
+        "stable": 7,
+        "median_ms": 51.12,
+        "p95_ms": 88.25
+      }
+    }
+  },
+  "devfinal": {
+    "model": "text-embedding-3-large",
+    "dev": {
+      "dense": {
+        "hit@1": 55,
+        "hit@5": 114,
+        "hit@10": 135,
+        "hit@20": 154,
+        "hit@50": 178,
+        "n": 224,
+        "mrr10": 0.3494
+      },
+      "bm25": {
+        "hit@1": 40,
+        "hit@5": 64,
+        "hit@10": 82,
+        "hit@20": 98,
+        "hit@50": 114,
+        "n": 224,
+        "mrr10": 0.2282
+      },
+      "rrf_1": {
+        "hit@1": 55,
+        "hit@5": 106,
+        "hit@10": 136,
+        "hit@20": 156,
+        "hit@50": 175,
+        "n": 224,
+        "mrr10": 0.3485
+      },
+      "rrf_2": {
+        "hit@1": 60,
+        "hit@5": 115,
+        "hit@10": 142,
+        "hit@20": 159,
+        "hit@50": 178,
+        "n": 224,
+        "mrr10": 0.3723
+      },
+      "rrf_4": {
+        "hit@1": 60,
+        "hit@5": 123,
+        "hit@10": 141,
+        "hit@20": 160,
+        "hit@50": 178,
+        "n": 224,
+        "mrr10": 0.3785
+      },
+      "rrf_8": {
+        "hit@1": 61,
+        "hit@5": 119,
+        "hit@10": 137,
+        "hit@20": 157,
+        "hit@50": 178,
+        "n": 224,
+        "mrr10": 0.3815
+      },
+      "adaptive_initial": {
+        "n": 224,
+        "hit@1": 65,
+        "hit@5": 129,
+        "in_pool": 136
+      }
+    },
+    "router": {
+      "router_fresh2": {
+        "char": {
+          "n": 60,
+          "correct": 57,
+          "errors": [
+            "router_fresh2_chain_25",
+            "router_fresh2_chain_28",
+            "router_fresh2_chain_29"
+          ],
+          "paths": {
+            "direct": 1,
+            "rule": 15,
+            "char": 44
+          }
+        },
+        "dense": {
+          "n": 60,
+          "correct": 60,
+          "errors": [],
+          "paths": {
+            "direct": 1,
+            "rule": 15,
+            "dense": 44
+          }
+        }
+      },
+      "chain_eval_test": {
+        "char": {
+          "n": 25,
+          "correct": 25,
+          "errors": [],
+          "paths": {
+            "char": 1,
+            "direct": 4,
+            "rule": 20
+          }
+        },
+        "dense": {
+          "n": 25,
+          "correct": 25,
+          "errors": [],
+          "paths": {
+            "dense": 1,
+            "direct": 4,
+            "rule": 20
+          }
+        }
+      },
+      "golden": {
+        "char": {
+          "n": 33,
+          "correct": 33,
+          "errors": [],
+          "paths": {
+            "char": 30,
+            "rule": 3
+          }
+        },
+        "dense": {
+          "n": 33,
+          "correct": 33,
+          "errors": [],
+          "paths": {
+            "dense": 30,
+            "rule": 3
+          }
+        }
+      }
+    }
+  },
+  "benchmark": {
+    "model": "text-embedding-3-large",
+    "dev": {
+      "dense": {
+        "hit@1": 55,
+        "hit@5": 114,
+        "hit@10": 135,
+        "hit@20": 153,
+        "hit@50": 178,
+        "n": 224,
+        "mrr10": 0.3498
+      },
+      "bm25": {
+        "hit@1": 40,
+        "hit@5": 64,
+        "hit@10": 82,
+        "hit@20": 98,
+        "hit@50": 114,
+        "n": 224,
+        "mrr10": 0.2282
+      },
+      "rrf_1": {
+        "hit@1": 56,
+        "hit@5": 106,
+        "hit@10": 136,
+        "hit@20": 156,
+        "hit@50": 175,
+        "n": 224,
+        "mrr10": 0.3507
+      },
+      "rrf_2": {
+        "hit@1": 60,
+        "hit@5": 115,
+        "hit@10": 142,
+        "hit@20": 159,
+        "hit@50": 178,
+        "n": 224,
+        "mrr10": 0.3724
+      },
+      "rrf_4": {
+        "hit@1": 60,
+        "hit@5": 123,
+        "hit@10": 141,
+        "hit@20": 160,
+        "hit@50": 178,
+        "n": 224,
+        "mrr10": 0.3772
+      },
+      "rrf_8": {
+        "hit@1": 61,
+        "hit@5": 119,
+        "hit@10": 137,
+        "hit@20": 157,
+        "hit@50": 178,
+        "n": 224,
+        "mrr10": 0.3815
+      }
+    },
+    "router": {
+      "router_fresh2": {
+        "char": {
+          "n": 60,
+          "correct": 57,
+          "errors": [
+            "router_fresh2_chain_25",
+            "router_fresh2_chain_28",
+            "router_fresh2_chain_29"
+          ],
+          "paths": {
+            "direct": 1,
+            "rule": 15,
+            "char": 44
+          }
+        },
+        "dense": {
+          "n": 60,
+          "correct": 60,
+          "errors": [],
+          "paths": {
+            "direct": 1,
+            "rule": 15,
+            "dense": 44
+          }
+        }
+      },
+      "chain_eval_test": {
+        "char": {
+          "n": 25,
+          "correct": 25,
+          "errors": [],
+          "paths": {
+            "char": 1,
+            "direct": 4,
+            "rule": 20
+          }
+        },
+        "dense": {
+          "n": 25,
+          "correct": 25,
+          "errors": [],
+          "paths": {
+            "dense": 1,
+            "direct": 4,
+            "rule": 20
+          }
+        }
+      },
+      "golden": {
+        "char": {
+          "n": 33,
+          "correct": 33,
+          "errors": [],
+          "paths": {
+            "char": 30,
+            "rule": 3
+          }
+        },
+        "dense": {
+          "n": 33,
+          "correct": 33,
+          "errors": [],
+          "paths": {
+            "dense": 30,
+            "rule": 3
+          }
+        }
+      }
+    }
+  },
+  "sanad": {
+    "timings": {
+      "index_per_group": {
+        "n": 3280,
+        "median_ms": 0.022545,
+        "p95_ms": 0.048952
+      },
+      "positional": {
+        "n": 11271,
+        "median_ms": 0.001899,
+        "p95_ms": 0.002532
+      },
+      "set": {
+        "n": 11271,
+        "median_ms": 0.002049,
+        "p95_ms": 0.003095
+      },
+      "lcs": {
+        "n": 11271,
+        "median_ms": 0.024908,
+        "p95_ms": 0.037095
+      },
+      "guarded": {
+        "n": 11271,
+        "median_ms": 0.004372,
+        "p95_ms": 0.006044
+      },
+      "exhaustive": {
+        "n": 11271,
+        "median_ms": 0.008092,
+        "p95_ms": 0.028941
+      }
+    },
+    "positional_undercounts": 759,
+    "قارن بين الطريقين 1 و2 للحديث 9007": {
+      "n": 100,
+      "median_ms": 3.701595,
+      "p95_ms": 4.102404,
+      "pairs": 1,
+      "peak_python_bytes": 24032
+    },
+    "قارن أسانيد الحديث 11723": {
+      "n": 100,
+      "median_ms": 14.263418,
+      "p95_ms": 15.535333,
+      "pairs": 276,
+      "peak_python_bytes": 697028
+    },
+    "all_selected_pairs": {
+      "n": 11271,
+      "median_ms": 3.954871,
+      "p95_ms": 5.461754
+    }
+  },
+  "regression": {
+    "decisions": {
+      "DEFER": 21,
+      "EXECUTE": 4
+    },
+    "by_type": {
+      "who_narrated_companion": 1,
+      "who_narrated_teacher": 1,
+      "isnad_count": 2
+    },
+    "correct": 4,
+    "routed": 4,
+    "no_extra_names": 4,
+    "abstention_correct": 1,
+    "abstention_total": 1,
+    "failed_ids": [],
+    "warm": {
+      "n": 120,
+      "median_ms": 1.1733,
+      "p95_ms": 1.4774
+    },
+    "archived_agent_on": {
+      "n": 4,
+      "median_ms": 8237.61,
+      "p95_ms": 14014.3,
+      "pro_calls": 8,
+      "flash_calls": 0,
+      "embed_calls": 0
+    },
+    "median_reduction_pct": 99.9858,
+    "regression": {
+      "golden": {
+        "n": 33,
+        "wrong_intercepts": 0,
+        "cached": 33,
+        "v3_correct": 33,
+        "composed_correct": 33
+      },
+      "router_fresh2": {
+        "n": 60,
+        "wrong_intercepts": 0,
+        "intercepted": 1,
+        "cached": 60,
+        "v3_correct": 58,
+        "composed_correct": 58
+      },
+      "chain_eval_test": {
+        "n": 25,
+        "wrong_intercepts": 0,
+        "cached": 25,
+        "v3_correct": 25,
+        "composed_correct": 25,
+        "intercepted": 4
+      }
+    }
+  },
+  "dev": {
+    "decisions": {
+      "EXECUTE": 9,
+      "DEFER": 6
+    },
+    "by_type": {
+      "who_narrated_companion": 3,
+      "who_narrated_teacher": 3,
+      "isnad_count": 3
+    },
+    "correct": 9,
+    "routed": 9,
+    "no_extra_names": 9,
+    "abstention_correct": 2,
+    "abstention_total": 2,
+    "failed_ids": [],
+    "warm": {
+      "n": 270,
+      "median_ms": 1.1361,
+      "p95_ms": 1.6815
+    },
+    "archived_agent_on": {
+      "n": 9,
+      "median_ms": 8280.38,
+      "p95_ms": 23551.16,
+      "pro_calls": 22,
+      "flash_calls": 0,
+      "embed_calls": 0
+    },
+    "median_reduction_pct": 99.9863
+  }
+}

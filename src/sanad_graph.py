@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from build_sanad_graph import GRAPH_DB_PATH
+from config import GRAPH_DB_PATH
 
 RECORDED_IN = "MIS"
 
@@ -72,8 +72,8 @@ STATUS_INVALID_LOCAL_ID = "INVALID_LOCAL_HADITH_ID"
 STATUS_INVALID_MIS_RECORD = "INVALID_MIS_RECORD"
 
 
-def open_graph(db_path=GRAPH_DB_PATH):
-    """Open the graph read-only-ish, with foreign keys enforced."""
+def open_graph(db_path=GRAPH_DB_PATH, *, read_only=False):
+    """Open the graph with foreign keys enforced, optionally in SQLite read-only mode."""
 
     path = Path(db_path)
 
@@ -83,7 +83,8 @@ def open_graph(db_path=GRAPH_DB_PATH):
             f"`python -m src.build_sanad_graph`."
         )
 
-    connection = sqlite3.connect(path)
+    connection = (sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+                  if read_only else sqlite3.connect(path))
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
 
@@ -181,7 +182,11 @@ def get_ordered_chain(connection, book_no, hadith_no, sanad_no):
             f"MIS hadith {book_no}/{hadith_no} has no isnad {sanad_no!r}."
         )
 
-    sequence = [steps[0]["from_narrator_id"]] + [row["to_narrator_id"] for row in steps]
+    sequence = [steps[0]["from_narrator_id"]]
+    for position, row in enumerate(steps, 1):
+        if row["position"] != position or row["from_narrator_id"] != sequence[-1]:
+            raise SanadGraphError(f"Broken transmission at {book_no}/{hadith_no}/{sanad_no}/{position}")
+        sequence.append(row["to_narrator_id"])
 
     narrators = [
         {"chain_position": position, **_narrator_row(connection, narrator_id)}
@@ -388,6 +393,9 @@ def get_ordered_chains_for_local_hadith(connection, local_id):
         get_ordered_chain(connection, mis["book_no"], mis["hadith_no"], isnad["sanad_no"])
         for isnad in result["isnads"]
     ]
+    for chain, record in zip(chains, result["isnads"], strict=True):
+        if any(chain[key] != record[key] for key in ("step_count", "narrator_count")):
+            raise SanadGraphError("Recorded and reconstructed chain lengths differ")
 
     return {**result, "chains": chains}
 

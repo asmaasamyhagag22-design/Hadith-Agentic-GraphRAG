@@ -9,8 +9,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from agent_mode import AGENT_ENV_VAR, DEFAULT_AGENT_MODE, resolve_agent_enabled, resolve_agent_mode
 from config import (
     API_TIMEOUT_MS,
+    use_openai,
     DOC_EXPANSIONS_G38_PATH,
     IDS_MATN,
     PROCESSED_CHUNKS_PATH,
@@ -32,7 +34,7 @@ from retrieve import (
 from utils import MODEL_NAME
 
 DEFAULT_MODE = "upgraded"
-VALID_MODES = ("upgraded", "legacy")
+VALID_MODES = ("upgraded", "legacy", "adaptive")
 
 VARIANT = "matn"
 CANDIDATES = 50
@@ -126,45 +128,6 @@ def build_legacy_pipeline(
     return pipeline
 
 
-DEFAULT_AGENT_MODE = "auto"
-AGENT_ENV_VAR = "MUSNAD_AGENT"
-
-
-def resolve_agent_mode(agent=None):
-    """Resolve agent routing mode: ``'auto'``, ``'on'``, or ``'off'``."""
-    raw = agent if agent is not None else os.environ.get(AGENT_ENV_VAR, DEFAULT_AGENT_MODE)
-    if isinstance(raw, bool):
-        return "on" if raw else "off"
-    normalized = str(raw).strip().lower()
-    if normalized == "":
-        normalized = DEFAULT_AGENT_MODE
-    if normalized == "auto":
-        return "auto"
-    if normalized in ("on", "true", "1", "yes"):
-        return "on"
-    if normalized in ("off", "false", "0", "no"):
-        return "off"
-    raise ValueError(
-        f"Invalid {AGENT_ENV_VAR} value {raw!r}; expected 'auto', 'on', or 'off'."
-    )
-
-
-def resolve_agent_enabled(agent=None, question=None, retriever=None):
-    """Resolve whether agent tool-calling is active (evaluating ``auto`` via router)."""
-    mode = resolve_agent_mode(agent)
-    if mode == "on":
-        return True
-    if mode == "off":
-        return False
-    if question is None:
-        return False
-    try:
-        from src.router import classify_intent
-    except ImportError:
-        from router import classify_intent
-    return classify_intent(question, retriever=retriever) == "chain"
-
-
 def build_pipeline(
     mode=None,
     vectors_path=VECTORS_MATN,
@@ -187,15 +150,30 @@ def build_pipeline(
     api_timeout_ms=API_TIMEOUT_MS,
     fallback_retriever=None,
     agent=None,
+    embedding_model=None,
 ):
     """
     نقطة بناء مسار الاسترجاع الموحّدة للنظام:
     - `mode="upgraded"` (الافتراضي): gemini-embedding-001 (3072d) للمتن + HyDE (0.7:0.3)
       بأوزان (1:0:0:0) دون BM25 أو توسيع وثائق، مع رجوع تلقائي للمسار المحلي `legacy` عند فشل أو انتهاء مهلة API.
+    - `mode="adaptive"`: OpenAI أو Gemini للتضمين مع BM25 مع التحقق الإلزامي من الاقتباسات.
     - `mode="legacy"`: المسار المحلي `multilingual-e5-base + BM25 + mmarco top-10`.
     """
 
     resolved_mode = resolve_pipeline_mode(mode)
+    if resolved_mode == "adaptive":
+        from src.adaptive import AdaptiveRetriever
+        from src.adaptive_index import DIMS, LARGE
+        selected = embedding_model or os.getenv("MUSNAD_EMBEDDING_MODEL", LARGE).strip()
+        if selected not in DIMS:
+            raise ValueError(f"Unsupported embedding model. Choose from {tuple(DIMS)}")
+        if not use_openai():
+            raise ValueError("Adaptive generation requires MUSNAD_PROVIDER=openai")
+        pipeline = AdaptiveRetriever(model=selected, path=Path(chunks_path),
+                                     expansions_path=Path(expansions_jsonl_path))
+        pipeline.agent_mode = resolve_agent_mode(agent)
+        pipeline.agent_enabled = resolve_agent_enabled(agent)
+        return pipeline
 
     if chunk_lookup is None:
         chunk_lookup = load_chunk_lookup(chunks_path)
@@ -241,6 +219,11 @@ def build_pipeline(
         fallback_factory=None if fallback_retriever is not None else _legacy_factory,
     )
     pipeline.default_k = DEFAULT_K
+    if use_openai():
+        from src.train_router import load_embedding_cache
+        pipeline.cache_only = True
+        for question, vec in load_embedding_cache().items():
+            pipeline.query_vec_cache.setdefault(question, vec)
     pipeline.mode = "upgraded"
     pipeline.agent_mode = agent_mode
     pipeline.agent_enabled = agent_enabled
@@ -251,6 +234,13 @@ def build_pipeline(
 def pipeline_config(retriever, k=DEFAULT_K):
     """وصف كامل قابل للمقارنة لإعداد مسار الاسترجاع وإعادة الترتيب."""
 
+    if getattr(retriever, "mode", None) == "adaptive":
+        from src.adaptive_index import GEMINI_MODELS
+        return {"mode": "adaptive", "embedding_model": retriever.model, "k": k,
+                "embedding_provider": "gemini" if retriever.model in GEMINI_MODELS else "openai",
+                "generation_provider": "openai",
+                "ntotal": len(retriever.ids), "version": retriever.version,
+                "index_error": retriever.index_error, "expansion_error": retriever.expansion_error}
     if isinstance(retriever, UpgradedRetriever):
         return {
             "mode": "upgraded",

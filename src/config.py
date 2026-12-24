@@ -6,6 +6,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
+GRAPH_DB_PATH = PROCESSED_DIR / "sanad_graph.sqlite"
 
 # مجلدات البيانات الخارجية. كانت متعرّفة نسبيًا جوّه الموديولات،
 # فكانت بتتحلّ بالنسبة لمجلد التشغيل مش لمكان المشروع — يعني نفس
@@ -52,3 +53,10 @@ QUERIES_GEMINI001_CACHE_PATH = PROCESSED_DIR / "queries_gemini001.npz"
 QUERIES_HYDE_G38_CACHE_PATH = (
     PROCESSED_DIR / "queries_hyde_g38flash_gemini001.npz"
 )
+
+
+def use_openai():
+    provider = os.getenv("MUSNAD_PROVIDER", "vertex").strip().lower()
+    if provider not in ("vertex", "openai"):
+        raise ValueError("MUSNAD_PROVIDER must be vertex or openai")
+    return provider == "openai"

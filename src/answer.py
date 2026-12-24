@@ -10,19 +10,20 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Also support invoking src/answer.py directly, outside the project root.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from config import QUESTIONS_PATH
-from experiment_variants import variant_text
-from sanad_context import (
+from config import QUESTIONS_PATH, use_openai
+from agent_mode import AGENT_ENV_VAR, resolve_agent_enabled, resolve_agent_mode
+from src.deterministic import try_direct
+from src.verification import enabled as verification_enabled
+from src.sanad_context import (
     INVALID_LOCAL_HADITH_ID,
     LINKED_BUT_NO_RECORDED_ISNAD,
     NO_ACCEPTED_MIS_LINK,
     context_for_local_hadith,
     open_graph,
 )
-
-from google import genai
-from google.genai import types
 
 load_dotenv()
 
@@ -60,6 +61,8 @@ _rr_counter = 0
 
 
 def get_client(location=None):
+    from google import genai
+    from google.genai import types
 
     global _client
 
@@ -94,6 +97,12 @@ def generate(prompt, system_instruction=None, history=(), model=MODEL):
     history: أدوار سابقة كـ (role, text) — بتستخدم في
     إعادة التوليد بعد استشهاد غلط.
     """
+    if use_openai():
+        from src.openai_generation import generate as openai_generate
+        return openai_generate(prompt, system_instruction, history)
+
+    from google.genai import types
+
     global _rr_counter
 
     contents = [
@@ -141,9 +150,9 @@ def generate(prompt, system_instruction=None, history=(), model=MODEL):
 
             return (response.text or "").strip()
 
-        except Exception:
+        except Exception as exc:
 
-            if attempt == MAX_ATTEMPTS - 1:
+            if getattr(exc, "code", None) in (400, 401, 403, 404) or attempt == MAX_ATTEMPTS - 1:
                 raise
 
             time.sleep(delay)
@@ -190,6 +199,8 @@ def format_context(relevant_chunks):
     نافذة السياق وبتشوّش الموديل. والـ metadata كانت
     بتتطبع كـ dict خام فيه حقول مالهاش لازمة هنا.
     """
+
+    from experiment_variants import variant_text
 
     blocks = []
 
@@ -496,26 +507,15 @@ def format_sanad_section(sanad, sanad_error=None):
     return "\n".join(lines)
 
 
-def _resolve_agent_enabled_fn():
-    try:
-        from src.pipeline import resolve_agent_enabled
-    except ImportError:
-        from pipeline import resolve_agent_enabled
-    return resolve_agent_enabled
-
-
-def _resolve_use_agent(retriever, use_agent=None, question=None):
-    """Resolve whether to execute via tool-calling agent or legacy single-pass RAG."""
+def _effective_mode(retriever, use_agent):
+    # An explicit call overrides the environment, then the configured pipeline.
     if use_agent is not None:
-        if isinstance(use_agent, bool):
-            return use_agent
-        return _resolve_agent_enabled_fn()(use_agent, question=question, retriever=retriever)
-    env_val = os.environ.get("MUSNAD_AGENT", "").strip()
-    if env_val:
-        return _resolve_agent_enabled_fn()(env_val, question=question, retriever=retriever)
+        return resolve_agent_mode(use_agent)
+    if os.environ.get(AGENT_ENV_VAR, "").strip() or retriever is None:
+        return resolve_agent_mode()
     if hasattr(retriever, "agent_mode"):
-        return _resolve_agent_enabled_fn()(getattr(retriever, "agent_mode"), question=question, retriever=retriever)
-    return bool(getattr(retriever, "agent_enabled", False))
+        return resolve_agent_mode(retriever.agent_mode)
+    return resolve_agent_mode(bool(getattr(retriever, "agent_enabled", False)))
 
 
 def _call_agent(question, retriever, **kwargs):
@@ -543,7 +543,13 @@ def answer_with_details(
     هتطلع صفر أخطاء دايمًا بحكم البناء، وده رقم بلا معنى.
     """
 
-    if _resolve_use_agent(retriever, use_agent=use_agent, question=question):
+    mode = _effective_mode(retriever, use_agent)
+    if mode == "auto":
+        direct = try_direct(question, sanad_db_path)
+        if direct is not None:
+            return direct
+
+    if resolve_agent_enabled(mode, question=question, retriever=retriever):
         return _call_agent(
             question,
             retriever,
@@ -563,6 +569,10 @@ def answer_with_details(
             ),
         )
 
+    if getattr(retriever, "mode", None) == "adaptive":
+        from src.verification.sufficiency import answer_from_evidence
+        return answer_from_evidence(question, retriever, k, sanad_db_path, generate, model, attach_sanad, REFUSAL)
+
     rewritten = None
     retried = False
 
@@ -572,6 +582,12 @@ def answer_with_details(
         )
     else:
         chunks = retriever.search(question, k=k)
+
+    if verification_enabled():
+        from src.verification.selection import select_text
+        result = select_text(question, chunks, sanad_db_path, generate, model, attach_sanad, REFUSAL)
+        result.update(rewritten=rewritten, retried=retried)
+        return result
 
     if not chunks:
         return {
@@ -693,9 +709,10 @@ def format_retrieved_chunk(chunk):
     rank = chunk.get("rank")
     rank_text = f"Rank: {rank} | " if rank is not None else ""
     score = chunk.get("score")
-    score_text = (
-        f" | rerank score: {score:.4f}" if score is not None else ""
-    )
+    label = "cosine" if "dense_rank" in chunk else "rerank score"
+    score_text = f" | {label}: {score:.4f}" if score is not None else ""
+    if chunk.get("fallback"):
+        score_text += " | BM25 fallback"
 
     return (
         f"{rank_text}"
@@ -721,7 +738,7 @@ def main(argv=None):
     )
     args = parser.parse_args([] if argv is None else argv)
 
-    retriever = build_pipeline()
+    retriever = None
     if args.questions:
         questions = [q.strip() for q in args.questions if q.strip()]
     elif args.questions_file:
@@ -734,6 +751,19 @@ def main(argv=None):
         print("=" * 80)
         print(question)
 
+        # First direct queries need no retrieval indexes. Once a deferred
+        # question builds the pipeline, answer_with_details handles both paths.
+        if retriever is None:
+            if resolve_agent_mode() == "auto":
+                direct = try_direct(question)
+                if direct is not None:
+                    print("\nAnswer:")
+                    print(direct["answer"])
+                    if "verification" in direct:
+                        print("مطابقة المصدر فقط —", direct["verification"]["status"])
+                    continue
+            retriever = build_pipeline()
+
         _last_answer_details.details = None
         answer, chunks = answer_question(question, retriever, k=DEFAULT_K)
         details = getattr(_last_answer_details, "details", None)
@@ -741,6 +771,10 @@ def main(argv=None):
 
         print("\nAnswer:")
         print(answer)
+        if details and "verification" in details:
+            print("مطابقة المصدر فقط —", details["verification"]["status"])
+        if details and details.get("execution") == "direct":
+            continue
 
         if details is not None:
             sanad = details.get("sanad", [])

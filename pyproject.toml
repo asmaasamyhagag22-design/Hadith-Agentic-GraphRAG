@@ -9,11 +9,13 @@ dependencies = [
     "sentence-transformers",  # e5 embeddings + cross-encoder reranking
     "faiss-cpu",              # the vector index actually used at query time
     "rank-bm25",
+    "scikit-learn",          # dense and character-based intent classifiers
     "numpy",
     # linkage/data audits read the downloaded MIS workbooks
     "openpyxl",
     # generation
     "google-genai",           # Gemini via Vertex AI
+    "httpx>=0.28,<1",  # OpenAI Responses transport
     "python-dotenv",
     # only used by src/chroma_ingest.py, an alternative store that the
     # query path does not go through — see README

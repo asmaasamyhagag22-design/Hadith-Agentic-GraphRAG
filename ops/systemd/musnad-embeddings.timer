@@ -1,0 +1,12 @@
+[Unit]
+Description=Resume the Musnad Gemini 2 index at 11:15 Cairo and recover missed runs
+
+[Timer]
+OnCalendar=*-*-* 11:15:00 Africa/Cairo
+Persistent=true
+# Also recover interruptions after the timer fired but before the run finished.
+OnStartupSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

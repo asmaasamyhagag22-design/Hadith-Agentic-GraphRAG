@@ -23,7 +23,8 @@ from typing import Any, Callable
 
 from google.genai import types
 
-from src.config import API_TIMEOUT_MS
+from src.config import API_TIMEOUT_MS, use_openai
+from src.verification import enabled as verification_enabled
 from src.experiment_variants import variant_text
 from src.sanad_context import (
     INVALID_LOCAL_HADITH_ID,
@@ -143,7 +144,7 @@ def _format_isnad_for_model(ctx: dict[str, Any]) -> dict[str, Any]:
         )
     local_meta = ctx.get("local_hadith") or {}
     return {
-        "hadith_id": ctx.get("local_hadith_id"),
+        "hadith_id": ctx.get("requested_local_id", ctx.get("local_hadith_id")),
         "status": ctx.get("status"),
         "isnad_count": ctx.get("isnad_count", 0),
         "chapter": local_meta.get("chapter_ar"),
@@ -188,7 +189,7 @@ def _extract_response_parts(response: Any) -> tuple[list[Any], str, Any]:
 def _coerce_hadith_id(raw_id: Any) -> int:
     if isinstance(raw_id, bool):
         raise ValueError(f"Invalid hadith_id boolean: {raw_id!r}")
-    if isinstance(raw_id, (int, float)):
+    if isinstance(raw_id, int) or (isinstance(raw_id, float) and raw_id.is_integer()):
         return int(raw_id)
     if isinstance(raw_id, str) and raw_id.strip().isdigit():
         return int(raw_id.strip())
@@ -248,6 +249,8 @@ def run_agent(
     from src.answer import (
         CORRECTIONS,
         GENERATE_TIMEOUT_MS,
+        MISSING_CITATION,
+        MIXED_REFUSAL,
         MODEL,
         REFUSAL,
         TEMPERATURE,
@@ -263,6 +266,15 @@ def run_agent(
     resolved_model = model or MODEL
     resolved_db_path = Path(sanad_db_path) if sanad_db_path is not None else GRAPH_DB_PATH
     agent_tools = build_agent_tools()
+    instruction = AGENT_SYSTEM_INSTRUCTION
+    evidence = None
+    adaptive = getattr(retriever, "mode", None) == "adaptive"
+    if verification_enabled() or adaptive:
+        from src.verification.selection import CORRECTION, RULES, Evidence
+        evidence = Evidence(resolved_db_path)
+        instruction = ("استخدم search_hadith للبحث عن متن الحديث. استخدم get_isnad لحقائق السند "
+                       "بالمعرّف المحلي المذكور في السؤال أو الناتج عن البحث. الحد ثلاث أدوات. "
+                       "للسؤال عن نص الحديث وسنده استعمل الأداتين.\n" + RULES)
     is_global_model = resolved_model.startswith("gemini-3") or resolved_model.startswith("gemini-4")
 
     def _is_retryable_api_error(exc: Exception) -> bool:
@@ -276,10 +288,13 @@ def run_agent(
         import time
         from src.answer import INITIAL_BACKOFF_SECONDS, MAX_ATTEMPTS
 
+        if use_openai():
+            from src.openai_generation import agent_turn
+            return agent_turn(contents, instruction, agent_tools.function_declarations, allow_tools)
         active_client = client if client is not None else _get_default_client()
         mode = "AUTO" if allow_tools else "NONE"
         config_kwargs: dict[str, Any] = {
-            "system_instruction": AGENT_SYSTEM_INSTRUCTION,
+            "system_instruction": instruction,
             "temperature": TEMPERATURE,
             "http_options": types.HttpOptions(timeout=GENERATE_TIMEOUT_MS),
             "tools": [agent_tools],
@@ -330,22 +345,44 @@ def run_agent(
     tool_trace: list[dict[str, Any]] = []
     tool_hadith_ids: set[int] = set()
     isnad_results: list[dict[str, Any]] = []
-    chunks_by_id: dict[int, dict[str, Any]] = {}
+    recorded_chunks = set()
     ordered_chunks: list[dict[str, Any]] = []
     pro_calls_used = 0
 
     def _record_chunk(chunk: dict[str, Any]) -> None:
         hid = int(chunk["hadith_id"])
-        if hid not in chunks_by_id:
+        key = (hid, chunk.get("chunk_id")) if evidence is not None else hid
+        if evidence is not None and not chunk.get("chunk_id") and any(
+                c["hadith_id"] == hid for c in ordered_chunks):
+            return
+        if key not in recorded_chunks:
             entry = dict(chunk)
             entry.setdefault("rank", len(ordered_chunks) + 1)
-            chunks_by_id[hid] = entry
+            recorded_chunks.add(key)
             ordered_chunks.append(entry)
 
+    def _unavailable_chain() -> dict[str, Any]:
+        # A correct graph lookup for a wrongly identified text answers the wrong question.
+        result = evidence.finish("[]", None, chunks=ordered_chunks, refusal=REFUSAL, attach=attach_sanad)
+        result["verification"].update(status="SOURCE_ERROR", reasons=["DEGRADED_RETRIEVAL"])
+        result.update(answer="تعذّر تحديد الحديث المطلوب للسند حاليًا. يُرجى إعادة المحاولة.",
+                      agent_used=True, agent_fallback=True, fallback_reason="DEGRADED_RETRIEVAL",
+                      tool_calls=tool_trace, tool_hadith_ids=[], pro_calls_used=pro_calls_used)
+        return result
+
     def _run_fallback(exc: Exception) -> dict[str, Any]:
+        if adaptive:
+            from src.adaptive_index import EmbeddingError
+            if isinstance(exc, EmbeddingError):
+                return _unavailable_chain()
         if fallback_fn is None:
             raise exc
         fb = dict(fallback_fn())
+        if evidence is not None and "verification" not in fb:
+            # Never display a free-text fallback when verification is required.
+            fb = Evidence(resolved_db_path).finish("[]", None, chunks=[], refusal=REFUSAL,
+                                                   attach=attach_sanad)
+            fb["verification"]["status"] = "SOURCE_ERROR"
         fb["agent_used"] = True
         fb["agent_fallback"] = True
         fb["fallback_reason"] = f"{type(exc).__name__}: {exc}"
@@ -390,13 +427,15 @@ def run_agent(
                         lambda q=query: _exec_search(q),
                         tool_timeout_s,
                     )
+                    if adaptive and any(ch.get("fallback") for ch in chunks):
+                        return _unavailable_chain()
                     for ch in chunks:
                         hid = int(ch["hadith_id"])
                         tool_hadith_ids.add(hid)
                         _record_chunk(ch)
                     payload = {
                         "query": query,
-                        "results": [
+                        "results": evidence.search(chunks) if evidence is not None else [
                             {
                                 "hadith_id": int(ch["hadith_id"]),
                                 "chapter": (ch.get("metadata") or {}).get("chapter_arabic", ""),
@@ -429,6 +468,8 @@ def run_agent(
                             }
                         )
                     payload = _format_isnad_for_model(ctx)
+                    if evidence is not None:
+                        payload["options"] = evidence.isnad(hid, ctx)
                     tool_trace.append(
                         {"name": "get_isnad", "args": {"hadith_id": hid}, "result": ctx}
                     )
@@ -447,7 +488,7 @@ def run_agent(
 
         if not draft_answer:
             limit_note = types.Part.from_text(
-                text=(
+                text=RULES if evidence is not None else (
                     "استُنفد حد استدعاء الأدوات. قدّم الآن الإجابة النهائية بالعربية "
                     "اعتمادًا فقط على مخرجات الأدوات أعلاه مع التوثيق الصارم، "
                     f"أو اكتب حرفيًا: \"{REFUSAL}\""
@@ -466,6 +507,25 @@ def run_agent(
     except Exception as exc:
         return _run_fallback(exc)
 
+    if evidence is not None:
+        def retry_selection():
+            nonlocal pro_calls_used
+            correction = types.Content(role="user", parts=[types.Part.from_text(text=CORRECTION)])
+            pro_calls_used += 1
+            response = model_call([*contents, correction], allow_tools=False)
+            return _extract_response_parts(response)[1]
+
+        try:
+            result = evidence.finish(draft_answer, retry_selection, chunks=ordered_chunks,
+                                     refusal=REFUSAL, attach=attach_sanad, question=question)
+        except Exception as exc:
+            return _run_fallback(exc)
+        result.update(tool_calls=tool_trace, tool_hadith_ids=sorted(tool_hadith_ids),
+                      disallowed_narrators_attempt=[], final_disallowed_narrators=[],
+                      agent_used=True, agent_fallback=False, fallback_reason=None,
+                      pro_calls_used=pro_calls_used)
+        return result
+
     raw = draft_answer or REFUSAL
     lex = _resolve_lexicon(lexicon, resolved_db_path)
 
@@ -473,11 +533,11 @@ def run_agent(
     disallowed = find_disallowed_narrators(raw, isnad_results, lex)
 
     invalid_citation = bool(cited_ids(raw) - tool_hadith_ids)
-    missing_citation = status == "missing_citation"
+    missing_citation = status == MISSING_CITATION
     loose_out_of_context = bool(
         (loose_cited_ids(raw) - cited_ids(raw)) - tool_hadith_ids
     )
-    mixed_refusal = status == "mixed_refusal"
+    mixed_refusal = status == MIXED_REFUSAL
     disallowed_attempt = list(disallowed)
 
     answer = raw

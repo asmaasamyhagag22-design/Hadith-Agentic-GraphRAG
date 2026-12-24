@@ -1,0 +1,12 @@
+[Unit]
+Description=Build missing Musnad Gemini 2 batches under the daily cap
+
+[Service]
+Type=exec
+WorkingDirectory=%h/project/Rag_project/sanad
+ExecStart=%h/project/Rag_project/sanad/.venv/bin/python -m src.scheduled_embeddings
+Environment=OPENBLAS_NUM_THREADS=1
+UMask=0077
+RuntimeMaxSec=30min
+RestartForceExitStatus=75
+RestartSec=15min

@@ -2,7 +2,7 @@
 
 Scores predictions against ``data/raw/chain_eval_{dev,test}.jsonl`` without using
 any LLM judge:
-- **Routing correctness**: ``get_isnad`` called when needed, and
+- **Routing correctness**: a verified direct lookup or ``get_isnad`` when needed, and
   ``search_hadith`` called when the hadith is not named in the question.
 - **Narrator faithfulness**: zero narrator names in the answer that do not appear
   in ``get_isnad`` results returned during the request.
@@ -30,6 +30,12 @@ from src.sanad_names import (
     normalize_arabic_name,
     text_contains_expected_narrator,
 )
+
+DIRECT_OPERATIONS = {
+    "who_narrated_companion": "GET_FIRST_NARRATOR",
+    "who_narrated_teacher": "GET_LAST_NARRATOR",
+    "isnad_count": "COUNT_CHAINS",
+}
 
 _ABSTAIN_REGEXES = (
     re.compile(r"المصادر\s+المتاحه\s+لا\s+تجيب"),
@@ -136,7 +142,7 @@ def answer_matches_boolean(answer: str, expected_bool: bool) -> bool:
 
 
 def extract_isnad_results_from_prediction(prediction: dict[str, Any]) -> list[dict[str, Any]]:
-    """Collect all ``sanad_context`` dicts returned via ``get_isnad`` tool calls."""
+    """Collect the recorded evidence of a direct lookup or get_isnad calls."""
     if "isnad_results" in prediction and prediction["isnad_results"] is not None:
         return list(prediction["isnad_results"])
     results: list[dict[str, Any]] = []
@@ -147,7 +153,7 @@ def extract_isnad_results_from_prediction(prediction: dict[str, Any]) -> list[di
 
 
 def score_routing(item: dict[str, Any], prediction: dict[str, Any]) -> dict[str, Any]:
-    """Deterministically score whether required tools were invoked cleanly."""
+    """Check the actual execution path without inventing tool calls for direct reads."""
     tool_calls = list(prediction.get("tool_calls") or ())
     names = [str(tc.get("name") or "") for tc in tool_calls]
 
@@ -174,6 +180,22 @@ def score_routing(item: dict[str, Any], prediction: dict[str, Any]) -> dict[str,
     if isnad_ok and requires_isnad and not requires_search and expected_ids:
         # When the hadith ID was named in the prompt, verify get_isnad targeted it.
         isnad_ok = bool(isnad_called_ids & expected_ids)
+
+    if prediction.get("execution") == "direct":
+        query = prediction.get("query") or {}
+        result = prediction.get("result") or {}
+        evidence = result.get("evidence") or {}
+        operation = DIRECT_OPERATIONS.get(item.get("type"))
+        isnad_ok = (
+            requires_isnad and not requires_search and not tool_calls
+            and query.get("decision") == "EXECUTE"
+            and operation is not None and query.get("operation") == operation
+            and expected_ids == {query.get("hadith_id")}
+            and evidence.get("requested_local_id") == query.get("hadith_id")
+            and evidence.get("status") is not None
+            and evidence.get("status") == item.get("graph_status")
+            and prediction.get("isnad_results") == [evidence]
+        )
 
     return {
         "search_needed": requires_search,

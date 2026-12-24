@@ -28,6 +28,7 @@ from config import GOLDEN_PATH, VECTORS_MATN_GEMINI001
 from evaluate import load_golden
 from pipeline import DEFAULT_K, RERANK_MODEL, build_pipeline
 from rerank import DEFAULT_MODEL, RerankingRetriever
+from sanad_context import LINKED_WITH_RECORDED_ISNAD
 from answer import (
     MODEL,
     answer_with_details,
@@ -96,11 +97,28 @@ def evaluate_answers(
 
         cited = cited_ids(answer)
         refused = is_refusal(answer)
+        # A direct lookup has no retrieved matn chunks. Its only valid source
+        # is the local record in the returned evidence, never the requested ID alone.
+        if details.get("execution") == "direct":
+            result = details["result"]
+            local = result.get("evidence", {}).get("local_hadith")
+            context_ids = {local["local_id"]} if local else set()
+            refused = result["status"] != LINKED_WITH_RECORDED_ISNAD
 
         old_invalid = bool(cited_ids(raw) - context_ids)
         raw_status = validate_answer(raw, context_ids)
-        new_invalid = raw_status not in (VALID_ANSWER, VALID_REFUSAL)
-        loophole = (not old_invalid) and new_invalid
+        if details.get("execution") == "direct" and refused and not cited:
+            raw_status = VALID_REFUSAL
+        verification = details.get("verification")
+        structured = verification is not None and details.get("execution") != "direct"
+        new_invalid = (verification["invalid_selection_attempt"] if structured
+                       else raw_status not in (VALID_ANSWER, VALID_REFUSAL))
+        loophole = not structured and not old_invalid and new_invalid
+        generation_calls = details.get("generation_calls")
+        if generation_calls is None:
+            generation_calls = int(bool(chunks) and not details.get("agent_used")) + int(
+                details["regenerated"] and not details.get("agent_used"))
+        generation_calls += details.get("pro_calls_used", 0)
 
         counter.add(
             index=idx,
@@ -117,7 +135,12 @@ def evaluate_answers(
             loose_out_of_context=details["loose_out_of_context_attempt"],
             mixed_refusal=details["mixed_refusal_attempt"],
             loophole=loophole,
-            raw_status=raw_status.value,
+            raw_status=(("invalid_selection" if new_invalid else "valid_selection")
+                        if structured else raw_status.value),
+            extra_ids=sorted(cited - gold_ids),
+            extra_citation=bool(cited - gold_ids),
+            verification=verification,
+            generation_calls=generation_calls,
             regenerated=details["regenerated"],
             # استشهاد بحديث موجود في السياق لكنه مش الصح
             wrong_citation=bool(cited and cited <= context_ids
@@ -142,6 +165,7 @@ def report(label, counter):
         ("loose out-of-context attempts", "loose_out_of_context", None),
         ("mixed refusal attempts", "mixed_refusal", None),
         ("wrong citation (in context)", "wrong_citation", None),
+        ("extra non-gold citation", "extra_citation", None),
         ("correct citation", "correct_citation", "answerable"),
         ("false refusal (gold was there)", "refused", "gold_in_context"),
         ("refusal on refusal tests", "refused", "refusal_test"),
@@ -160,7 +184,7 @@ def report(label, counter):
 
     loopholes = [r for r in counter.rows if r["loophole"]]
     regenerated = sum(1 for r in counter.rows if r["regenerated"])
-    calls = len(counter.rows) + regenerated
+    calls = sum(r["generation_calls"] for r in counter.rows)
     print(f"  {'loophole cases (old pass, new fail)':<32} {len(loopholes)}/{len(counter.rows)}")
     print(f"  {'regenerated (retried once)':<32} {regenerated}/{len(counter.rows)}")
     print(f"  {'gemini calls used':<32} {calls}")
